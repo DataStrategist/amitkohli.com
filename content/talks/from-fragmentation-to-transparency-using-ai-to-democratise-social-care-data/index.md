@@ -13,5 +13,10 @@ abstract: >
   and smart ETL strategies to drive change at scale.
 deck_url: https://www.amitkohli.com/decks/earl2025/#/
 featured: true
+featured_for: For the data community
+featured_why: "This is about my current work, where we're trying to take social care data that's inconsistent and stuck in silos and make it something people can use."
+featured_points:
+- "Where AI and data science help when there's this much data"
+- "The setup we use, with R, Python, OpenAI batch mode and ETL"
 image: /decks/earl2025/Files/attachments/image-67.png
 ---

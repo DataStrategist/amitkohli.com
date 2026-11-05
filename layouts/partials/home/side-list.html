@@ -1,0 +1,23 @@
+{{/* One column of the homepage two-sides section. Takes a list from data/home_sides.yaml. */}}
+<ul class="side-list">
+  {{ range . }}
+    {{ $href := .url }}
+    {{ with .page }}{{ with site.GetPage . }}{{ $href = partial "home/video-url.html" . }}{{ end }}{{ end }}
+    {{ if $href }}
+      <li>
+        <a class="side-item" href="{{ $href }}"{{ if hasPrefix $href "http" }} target="_blank" rel="noopener"{{ end }}>
+          {{ if .img }}
+            <img src="{{ .img | relURL }}" alt="{{ .alt }}" loading="lazy" width="112" height="84">
+          {{ else }}
+            <code class="side-chip">{{ .chip }}</code>
+          {{ end }}
+          <span class="side-text">
+            <strong>{{ .title }}</strong>
+            <span>{{ .body }}</span>
+            <small>{{ .source }}</small>
+          </span>
+        </a>
+      </li>
+    {{ end }}
+  {{ end }}
+</ul>

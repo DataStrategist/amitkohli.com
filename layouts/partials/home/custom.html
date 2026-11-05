@@ -1,128 +1,271 @@
-{{/* Custom homepage: hero + ontology viz + value proposition cards */}}
+{{/* Custom homepage: hero, scroll story, world map, ontology network, next steps.
+     Behaviour lives in assets/js/home.js. Without JS, or with reduced motion, the
+     story renders as plain stacked sections. */}}
+{{ $ep01 := site.GetPage "/series/01-your-excel-file-is-doing-three-jobs-and-failing-at-all-of-them" }}
+{{ $ep02 := site.GetPage "/series/02-how-a-quick-excel-becomes-a-500k-data-project-that-fails" }}
+{{ $ep05 := site.GetPage "/series/05-knowledge-graphs-101-mapping-52-weeks-of-data-concepts" }}
+{{ $ep20 := site.GetPage "/series/20-this-is-why-your-vlookup-isnt-working" }}
+{{ $ep21 := site.GetPage "/series/21-how-to-know-when-your-spreadsheet-has-outgrown-excel" }}
+{{ $ep30 := site.GetPage "/series/30-one-row-per-what" }}
+{{ $ep31 := site.GetPage "/series/31-your-case-when-is-not-a-specification" }}
+{{ $ep32 := site.GetPage "/series/32-untrustworthy-is-not-a-diagnosis" }}
+{{ $talkEarl := site.GetPage "/talks/from-fragmentation-to-transparency-using-ai-to-democratise-social-care-data" }}
+{{ $talkRag := site.GetPage "/talks/growing-pains-in-rag" }}
+{{ $taxi := site.GetPage "/blog/2015-11-16-10-things-you-didnt-know-about-taxi-costs-in-accra" }}
+{{ $flicks := site.GetPage "/blog/2015-10-13-chick-flicks-vs-action-movies" }}
+{{ $chords := site.GetPage "/blog/2015-03-01-chord-progressions-of-5-000-songs" }}
 
-<div class="homepage-hero">
-  <div class="hero-content">
-    <h1 class="hero-title">{{ .Site.Params.displayName | default .Site.Title }}</h1>
-    <p class="hero-tagline">{{ .Site.Params.description }}</p>
-    <p class="hero-positioning">Building systems | AI | data strategies that make messy data actually work.</p>
-  </div>
+<div class="home-story">
+
+  <header class="home-hero">
+    <img class="home-hero-photo" src="{{ "img/about.jpg" | relURL }}" alt="Amit Kohli" width="132" height="132">
+    <h1 class="home-hero-name">{{ .Site.Params.displayName | default .Site.Title }}</h1>
+    <p class="home-hero-lede">{{ .Site.Params.description }}</p>
+    <p class="home-hero-body">
+      I write the R code, and I also sit down with the people who depend on the numbers. I started out as an environmental engineer, then worked in UN agencies and international development, and now I lead data insights at Access Social Care. The tech has changed a lot since I started, but I still spend a lot of my time getting people to agree on what a number means.
+    </p>
+    <p class="home-hero-hint" aria-hidden="true">This is roughly how it goes when someone asks me to help &darr;</p>
+  </header>
+
+  <section class="story" aria-label="How I work">
+    <div class="story-frame" data-step="0">
+      <div class="story-split-bg" aria-hidden="true"><span></span><span></span></div>
+
+      <article class="story-panel" data-step="0">
+        <div class="story-body">
+          <p class="story-kicker">Day one</p>
+          <h2>How many people did we help?</h2>
+          <p>I usually start with simple stuff, like can we count the basic things, does the person making the decision have what they need, and what do the top-level numbers say.</p>
+          <p>At some point someone opens a spreadsheet. Every organisation seems to have one, and I'd call it a production system.</p>
+          {{ with $ep01 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
+        </div>
+        <figure class="scene">
+          <div class="sheet">
+            <p class="sheet-bar">helpline_FINAL_v3_USE THIS ONE.xlsx</p>
+            <p class="sheet-formula"><span>fx</span><code>=COUNTA(B3:B5)</code></p>
+            <table class="sheet-grid">
+              <tr class="sheet-warn"><th>1</th><td colspan="3">DO NOT TOUCH</td><td></td></tr>
+              <tr class="sheet-head"><th>2</th><td>Day</td><td>Caller</td><td>Reason</td><td></td></tr>
+              <tr><th>3</th><td>Mon</td><td>J. Smith</td><td>Housing</td><td></td></tr>
+              <tr><th>4</th><td>Thu</td><td>J. Smith</td><td>Something else</td><td></td></tr>
+              <tr><th>5</th><td>Fri</td><td>J. Smith</td><td>No one called back</td><td></td></tr>
+              <tr><th>6</th><td></td><td></td><td></td><td></td></tr>
+              <tr class="sheet-total"><th>7</th><td colspan="2">People helped</td><td><b class="cell-hit">3</b></td><td></td></tr>
+            </table>
+          </div>
+        </figure>
+      </article>
+
+      <article class="story-panel" data-step="1">
+        <div class="story-body">
+          <p class="story-kicker">The first thing I find</p>
+          <h2>The three rows are the same person</h2>
+          <p>It's the same person calling three times about two issues, and nothing looks broken. The table logs calls, and we were asking it how many people there were.</p>
+          <p>A lot of the time when someone tells me the data is wrong, it's because the table is counting something other than what they asked about.</p>
+          {{ with $ep30 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
+        </div>
+        <figure class="scene">
+          <div class="sheet">
+            <p class="sheet-bar">helpline_FINAL_v3_USE THIS ONE.xlsx</p>
+            <p class="sheet-formula"><span>fx</span><code>=COUNTA(UNIQUE(B3:B5))</code></p>
+            <div class="sheet-rows">
+              <table class="sheet-grid">
+                <tr class="sheet-warn"><th>1</th><td colspan="3">DO NOT TOUCH</td><td></td></tr>
+                <tr class="sheet-head"><th>2</th><td>Day</td><td>Caller</td><td>Reason</td><td></td></tr>
+                <tr class="sheet-same"><th>3</th><td>Mon</td><td>J. Smith</td><td>Housing</td><td></td></tr>
+                <tr class="sheet-same"><th>4</th><td>Thu</td><td>J. Smith</td><td>Something else</td><td></td></tr>
+                <tr class="sheet-same"><th>5</th><td>Fri</td><td>J. Smith</td><td>No one called back</td><td></td></tr>
+                <tr><th>6</th><td></td><td></td><td></td><td></td></tr>
+                <tr class="sheet-total"><th>7</th><td colspan="2">People helped</td><td><s>3</s> <b class="cell-fixed">1</b></td><td></td></tr>
+              </table>
+              <p class="sheet-bracket"><span>1 person, 2 issues</span></p>
+            </div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="story-panel" data-step="2">
+        <div class="story-body">
+          <p class="story-kicker">Then the next problem</p>
+          <h2>The population column has five different names</h2>
+          <p>To turn a count into a rate you need the population, so you pull it from the returns. All five of these headers are the same column, and they're real, I put them on a slide at EARL in 2025.</p>
+          <p>The people who set this up were running a process or filing a return, so they weren't thinking about your question.</p>
+          {{ with $talkEarl }}<p class="story-link"><a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a></p>{{ end }}
+        </div>
+        <figure class="scene">
+          <div class="sheet">
+            <p class="sheet-bar">helpline_FINAL_v3_USE THIS ONE.xlsx</p>
+            <p class="sheet-formula"><span>fx</span><code>=EXACT(B3, "Total Population")</code></p>
+            <table class="sheet-grid sheet-match">
+              <tr class="sheet-warn sheet-touched"><th>1</th><td colspan="3">DO NOT TOUCH</td></tr>
+              <tr class="sheet-head"><th>2</th><td>File</td><td>Column header</td><td>Match?</td></tr>
+              <tr style="--i:0"><th>3</th><td>Return 1</td><td>Total Population</td><td><b class="cell-fixed">TRUE</b></td></tr>
+              <tr style="--i:1"><th>4</th><td>Return 2</td><td>Total Population<sup>12</sup></td><td><b class="cell-bad">FALSE</b></td></tr>
+              <tr style="--i:2"><th>5</th><td>Return 3</td><td>Total Population *</td><td><b class="cell-bad">FALSE</b></td></tr>
+              <tr style="--i:3"><th>6</th><td>Return 4</td><td>total population</td><td><b class="cell-bad">FALSE</b></td></tr>
+              <tr style="--i:4"><th>7</th><td>Return 5</td><td>total_population</td><td><b class="cell-bad">FALSE</b></td></tr>
+              <tr class="sheet-total" style="--i:5"><th>8</th><td colspan="2">Rate per 100,000</td><td><b class="cell-bad">#REF!</b></td></tr>
+            </table>
+            <p class="sheet-comment">Looks like scrolling this page broke it, sorry!</p>
+          </div>
+        </figure>
+      </article>
+
+      <article class="story-panel" data-step="3">
+        <div class="story-body">
+          <p class="story-kicker">After that</p>
+          <h2>Working out why it's failing</h2>
+          <p>It could be governance, tools or tech. I have to work out which one first, since each has a different fix. Most data problems turn out to be people and process problems wearing a spreadsheet costume.</p>
+          {{ with $ep32 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
+        </div>
+        <figure class="scene">
+          <div class="stickies">
+            <div class="sticky sticky-gov" style="--i:0">
+              <h3>Governance</h3>
+              <p>A CASE WHEN someone wrote on a Friday ended up deciding who gets counted.</p>
+              <p class="sticky-fix">Fix: write the rule down in a document people can read and argue with</p>
+              {{ with $ep31 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch</a>{{ end }}
+            </div>
+            <div class="sticky sticky-tools" style="--i:1">
+              <h3>Tools</h3>
+              <p>You can usually tell from how people behave around the file.</p>
+              <p class="sticky-fix">Fix: move to a tool that fits</p>
+              {{ with $ep21 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch</a>{{ end }}
+            </div>
+            <div class="sticky sticky-tech" style="--i:2">
+              <h3>Tech</h3>
+              <p>A web form sticks a space on the end that you can't see, and then all your lookups fail.</p>
+              <p class="sticky-fix">Fix: clean it up at the web form</p>
+              {{ with $ep20 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch</a>{{ end }}
+            </div>
+          </div>
+          {{ with $ep02 }}<a class="stamp" href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Wrong fix: a 500k data warehouse</a>{{ end }}
+        </figure>
+      </article>
+
+      <article class="story-panel" data-step="4">
+        <div class="story-body">
+          <p class="story-kicker">With the people doing the work</p>
+          <h2>Fixing what hurts now, one step at a time</h2>
+          <p>Then we work out what to fix first. I look for something that helps now and still moves us towards the best version, because otherwise we end up paying for the same thing again later. Each step has to be something people can actually use, since that's usually how you find out what the next problem is.</p>
+          <p>This is how that went on a RAG system we built over social care documents. One of the items is still red, and I leave it in when I show this in talks because that's how far we've got.</p>
+          {{ with $talkRag }}<p class="story-link"><a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a></p>{{ end }}
+        </div>
+        <figure class="scene">
+          <ol class="stairs">
+            <li style="--i:0"><strong>v1</strong><span>It worked, but then: "Where did this info come from??"</span></li>
+            <li style="--i:1"><strong>v2</strong><span>That was better, but we had 32 government docs, 3 charity docs, and "Need homogenous voice"</span></li>
+            <li style="--i:2"><strong>v3</strong><span>Sources, voice and recency &#10003;<br><em>Chunks still don't have document context &#10007;</em></span></li>
+            <li class="stairs-goal" style="--i:3"><strong>Best case</strong><span>What we're aiming for</span></li>
+          </ol>
+        </figure>
+      </article>
+
+      <article class="story-panel story-panel-split" data-step="5">
+        <div class="story-body">
+          <p class="story-kicker">Once something works</p>
+          <h2>There are two kinds of work</h2>
+          <p>Some of it is cost centre stuff, where the job is to stop the bleeding. Then there's the fun side, when something finally works and you get to see how far you can take it.</p>
+        </div>
+        <figure class="scene">
+          <div class="tear">
+            <div class="tear-half tear-cost">
+              <p class="sheet-bar">helpline_FINAL_v3_USE THIS ONE.xlsx</p>
+              <ul><li>Hours spent reconciling numbers people don't believe</li><li>Only one person knows how it works</li></ul>
+            </div>
+            <div class="tear-half tear-value">
+              <p class="sheet-bar">&nbsp;</p>
+              <ul><li>Decisions actually change because of it</li><li>Maps, graphs and tools</li><li>Other people start asking for your data</li></ul>
+            </div>
+          </div>
+        </figure>
+      </article>
+    </div>
+    <div class="story-steps" aria-hidden="true">
+      <div data-step="0"></div><div data-step="1"></div><div data-step="2"></div><div data-step="3"></div><div data-step="4"></div><div data-step="5"></div>
+    </div>
+  </section>
+
+  <section class="home-sides" aria-label="The two sides of the work">
+    <div class="side side-cost">
+      <h2>Stop the bleeding</h2>
+      <p class="side-intro">The bleeding is usually boring stuff like staff time, shelved numbers and work that only one person remembers how to do. I've run into all of these, and I made a video or a talk about each one so you can see what I'd do.</p>
+      {{ partial "home/side-list.html" site.Data.home_sides.cost }}
+    </div>
+    <div class="side side-value">
+      <h2>The fun side</h2>
+      <p class="side-intro">Once the basics work, you can start doing things with the data that nobody budgeted for. This is my favourite part, and I've done some of it for free, like the COVID map below.</p>
+      {{ partial "home/side-list.html" site.Data.home_sides.value }}
+    </div>
+  </section>
+
+  <section class="home-curious" aria-labelledby="curious-heading">
+    <div class="curious-case">
+      <p class="story-kicker">Accra</p>
+      <h2 id="curious-heading">The time we were wrong about taxis</h2>
+      <p>Living in Accra, we were sure we paid more for taxis because we were foreigners. So we asked around and 52 people filled in our form.</p>
+      <p class="curious-hypothesis"><span>Hypothesis: foreigners pay more</span><b>Nope!</b></p>
+      <p>It turned out we were wrong, and as my co-author put it in the post, "Amit and I just suck at negotiating."</p>
+      {{ with $taxi }}<p class="story-link"><a href="{{ .RelPermalink }}">Read: {{ .Title }}</a></p>{{ end }}
+    </div>
+    <div class="curious-more">
+      <figure>
+        <img src="{{ "img/new/movieSentiments.jpg" | relURL }}" alt="Hand-drawn chart on graph paper tracking the emotions of Shrek, Fiona, Donkey and Farquaad through the film" width="501" height="501" loading="lazy">
+        <figcaption>I also once plotted the feelings of Shrek, Fiona, Donkey and Lord Farquaad by hand on graph paper. There's more movie stuff here:{{ with $flicks }} <a href="{{ .RelPermalink }}">Chick flicks vs action movies</a>{{ end }}</figcaption>
+      </figure>
+      <p>I do this kind of thing for fun too. A question gets stuck in my head and I go and count it, like {{ with $chords }}<a href="{{ .RelPermalink }}">which chords follow which in 5,000 songs</a>{{ end }} (4-1-5-6 is in 327 of them!).</p>
+    </div>
+  </section>
+
+  <section class="home-map" aria-labelledby="map-heading">
+    <div class="home-section-head">
+      <p class="story-kicker">Countries</p>
+      <h2 id="map-heading">I've seen this spreadsheet in a lot of countries</h2>
+      <p>Some of these I just lived in. In the others I was out in the field, building the technical side or leading the work. Pick a type of work, or hover over or tap a country.</p>
+    </div>
+    <div class="map-filters" role="group" aria-label="Filter by type of work"></div>
+    <div class="map-stage">
+      <div id="world-map"></div>
+      <div class="map-card" aria-live="polite"></div>
+    </div>
+    <details class="map-table">
+      <summary>All countries as a list</summary>
+      <table>
+        <thead><tr><th scope="col">Country</th><th scope="col">Type of work</th><th scope="col">ACDI/VOCA projects</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </section>
+
+  <section class="home-network" aria-labelledby="network-heading">
+    <div class="home-section-head">
+      <p class="story-kicker">Topics</p>
+      <h2 id="network-heading">The topics I've worked on</h2>
+      <p>This is an interactive map of the technologies, domains and approaches I've worked with, 200+ concepts across 296 projects. Hover over something for details, or click on it, or drag it around.</p>
+    </div>
+    <div id="ontology-network" data-src="{{ "data/ontology.json" | relURL }}" data-lib="{{ "js/vis-network.min.js" | relURL }}"></div>
+    {{ with $ep05 }}<p class="home-network-note">I also mapped the concepts behind my video series the same way: <a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">{{ .Title }}</a>.</p>{{ end }}
+  </section>
+
+  <section class="value-cards">
+    <h2 class="home-close">If you've got one of these spreadsheets, I'd love to hear about it</h2>
+    <div class="card-grid">
+      <a href="{{ "talks/" | relURL }}" class="value-card">
+        <h3>Speaking</h3>
+        <p>Conference talks on RAG, knowledge graphs, data strategy and AI governance in social care.</p>
+      </a>
+      <a href="{{ "blog/" | relURL }}" class="value-card">
+        <h3>Writing</h3>
+        <p>Blog posts about data stuff I've tried, like network analysis and AI.</p>
+      </a>
+      <a href="{{ "contact/" | relURL }}" class="value-card">
+        <h3>Get in touch</h3>
+        <p>I'm available for speaking and advisory work, so drop me an email.</p>
+      </a>
+    </div>
+  </section>
+
 </div>
 
-{{/* Ontology visualization */}}
-<section class="ontology-section">
-  <h2>What I Work With</h2>
-  <p class="ontology-intro">An interactive map of technologies, domains, and approaches across 200+ concepts and 296 projects. Hover for details, click to explore.</p>
-  <div id="ontology-network"></div>
-</section>
-
-{{/* Value proposition cards */}}
-<section class="value-cards">
-  <div class="card-grid">
-
-    <a href="{{ "talks/" | relURL }}" class="value-card">
-      <div class="value-card-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="40" height="40">
-          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-        </svg>
-      </div>
-      <h3>Speaking</h3>
-      <p>Conference talks on RAG, knowledge graphs, data strategy, and AI governance in social care.</p>
-    </a>
-
-    <a href="{{ "series/" | relURL }}" class="value-card">
-      <div class="value-card-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="40" height="40">
-          <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-        </svg>
-      </div>
-      <h3>Video Series</h3>
-      <p>"Data in the Real World": short videos on the messy reality of data, from Excel woes to ontology design.</p>
-    </a>
-
-    <a href="{{ "contact/" | relURL }}" class="value-card">
-      <div class="value-card-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="40" height="40">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
-        </svg>
-      </div>
-      <h3>Get in Touch</h3>
-      <p>Available for speaking and advisory work. Drop me an email.</p>
-    </a>
-
-  </div>
-</section>
-
-{{/* vis-network JS */}}
-<script src="{{ "js/vis-network.min.js" | relURL }}"></script>
-<script>
-(function() {
-  fetch('{{ "data/ontology.json" | relURL }}')
-    .then(r => r.json())
-    .then(data => {
-      const container = document.getElementById('ontology-network');
-      if (!container) return;
-
-      const nodes = new vis.DataSet(data.nodes);
-      const edges = new vis.DataSet(data.edges);
-
-      const options = {
-        nodes: {
-          borderWidth: 1,
-          borderWidthSelected: 3,
-          font: { face: 'system-ui, -apple-system, sans-serif' }
-        },
-        edges: {
-          smooth: { type: 'continuous' },
-          color: { inherit: 'both', opacity: 0.4 },
-          width: 1
-        },
-        physics: {
-          enabled: true,
-          solver: 'repulsion',
-          repulsion: {
-            nodeDistance: 160,
-            centralGravity: 0.15,
-            springLength: 140,
-            springConstant: 0.04
-          },
-          stabilization: { iterations: 200, updateInterval: 25 }
-        },
-        interaction: {
-          hover: true,
-          tooltipDelay: 100,
-          zoomView: true,
-          dragView: true
-        },
-        layout: { improvedLayout: true }
-      };
-
-      const network = new vis.Network(container, { nodes, edges }, options);
-
-      // Click to highlight connected nodes
-      network.on('click', function(params) {
-        if (params.nodes.length > 0) {
-          const nodeId = params.nodes[0];
-          const connected = network.getConnectedNodes(nodeId);
-          const allNodes = nodes.get();
-          allNodes.forEach(n => {
-            if (n.id === nodeId || connected.includes(n.id)) {
-              nodes.update({ id: n.id, opacity: 1.0 });
-            } else {
-              nodes.update({ id: n.id, opacity: 0.15 });
-            }
-          });
-        } else {
-          // Reset
-          nodes.get().forEach(n => {
-            nodes.update({ id: n.id, opacity: 1.0 });
-          });
-        }
-      });
-    })
-    .catch(err => {
-      console.warn('Ontology data not loaded:', err);
-      const el = document.getElementById('ontology-network');
-      if (el) el.style.display = 'none';
-    });
-})();
-</script>
+{{ $homeJs := resources.Get "js/home.js" | fingerprint }}
+<script src="{{ $homeJs.RelPermalink }}" defer data-map="{{ "data/world-map.json" | relURL }}"></script>

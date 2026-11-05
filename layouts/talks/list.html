@@ -1,105 +1,51 @@
 {{ define "main" }}
 <article x-data="{ filter: 'all', modal: null }">
-  <header>
+  <header class="talks-head">
     {{ partial "breadcrumbs.html" . }}
-    <h1 class="mt-0 text-4xl font-extrabold">{{ .Title }}</h1>
+    <h1>{{ .Title }}</h1>
+    <p class="talks-lede">I talk about data strategy, knowledge graphs, RAG and all the messy stuff that goes into making data useful, sometimes to engineers and sometimes to directors.</p>
+    <div class="talks-intro">
+      <div class="talks-intro-text">
+        {{ .Content }}
+        <p class="talks-venues"><strong>Spoke at</strong> EARL, LegalGeek, Humentum DC, MERL Tech, Charity Digital, LondonR, AI Engineers UK, Data Science Festival</p>
+        <p class="talks-links">
+          <a href="{{ "contact/" | relURL }}" class="talks-cta">Book me to speak</a>
+          <a href="{{ "about/" | relURL }}">Full bio</a>
+          {{ with site.Params.author.links }}{{ range . }}{{ range $k, $v := . }}{{ if eq $k "linkedin" }}<a href="{{ $v }}">LinkedIn</a>{{ end }}{{ end }}{{ end }}{{ end }}
+        </p>
+      </div>
+      <img class="talks-photo" src="{{ "img/about.jpg" | relURL }}" alt="Amit Kohli speaking">
+    </div>
   </header>
 
-  {{/* ---- Speaker hero ---- */}}
-  <section class="speaker-hero">
-    <div class="speaker-hero-photo">
-      <img src="{{ "img/about.jpg" | relURL }}" alt="Amit Kohli speaking">
-    </div>
-    <div class="speaker-hero-content">
-      <p class="speaker-hero-lede">
-        I speak at conferences, meetups, and internal events on data strategy, knowledge graphs, RAG, and the messy reality of making data useful. Whether it's a keynote, a panel, or a hands-on workshop, I bring energy, real-world stories, and practical takeaways.
-      </p>
-      <p class="speaker-hero-bio">
-        Head of Data at Access Social Care. Previously: UN water resources, international development (ACDI/VOCA, CRS), and data science consulting. Speaker at EARL, LegalGeek, Humentum, MERL Tech, Charity Digital, and more.
-      </p>
-      <div class="speaker-hero-links">
-        <a href="{{ "about/" | relURL }}" class="speaker-link">Full bio</a>
-        {{ with site.Params.author.links }}
-          {{ range . }}
-            {{ range $k, $v := . }}
-              {{ if eq $k "linkedin" }}<a href="{{ $v }}" class="speaker-link">LinkedIn</a>{{ end }}
-            {{ end }}
-          {{ end }}
-        {{ end }}
-        <a href="{{ "contact/" | relURL }}" class="speaker-link speaker-link-cta">Book me to speak</a>
-      </div>
-    </div>
-  </section>
-
-  {{ .Content }}
-
-  {{/* ---- Venue strip ---- */}}
-  <div class="venue-strip" aria-label="Conferences and events">
-    <span class="venue-strip-label">Spoke at</span>
-    <div class="venue-ticker-wrapper">
-      <div class="venue-ticker">
-        <a href="https://earlconf.com" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=earlconf.com&sz=32" alt="" class="venue-logo">EARL</a>
-        <a href="https://legalgeek.co" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=legalgeek.co&sz=32" alt="" class="venue-logo">LegalGeek</a>
-        <a href="https://humentum.org" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=humentum.org&sz=32" alt="" class="venue-logo">Humentum DC</a>
-        <a href="https://merltech.org" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=merltech.org&sz=32" alt="" class="venue-logo">MERL Tech</a>
-        <a href="https://charitydigital.org.uk" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=charitydigital.org.uk&sz=32" alt="" class="venue-logo">Charity Digital</a>
-        <a href="https://www.londonr.org" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=londonr.org&sz=32" alt="" class="venue-logo">LondonR</a>
-        <a href="https://lu.ma/ai-engineer-london" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=lu.ma&sz=32" alt="" class="venue-logo">AI Engineers UK</a>
-        <span class="venue-badge"><img src="https://www.google.com/s2/favicons?domain=data-science-festival.com&sz=32" alt="" class="venue-logo">Data Science Festival</span>
-        <a href="https://earlconf.com" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=earlconf.com&sz=32" alt="" class="venue-logo">EARL</a>
-        <a href="https://legalgeek.co" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=legalgeek.co&sz=32" alt="" class="venue-logo">LegalGeek</a>
-        <a href="https://humentum.org" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=humentum.org&sz=32" alt="" class="venue-logo">Humentum DC</a>
-        <a href="https://merltech.org" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=merltech.org&sz=32" alt="" class="venue-logo">MERL Tech</a>
-        <a href="https://charitydigital.org.uk" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=charitydigital.org.uk&sz=32" alt="" class="venue-logo">Charity Digital</a>
-        <a href="https://www.londonr.org" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=londonr.org&sz=32" alt="" class="venue-logo">LondonR</a>
-        <a href="https://lu.ma/ai-engineer-london" class="venue-badge" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=lu.ma&sz=32" alt="" class="venue-logo">AI Engineers UK</a>
-        <span class="venue-badge"><img src="https://www.google.com/s2/favicons?domain=data-science-festival.com&sz=32" alt="" class="venue-logo">Data Science Festival</span>
-      </div>
-    </div>
-  </div>
-
-  {{/* ---- Featured talks ---- */}}
-  {{ $featured := where .Pages "Params.featured" true }}
+  {{/* ---- Featured talks: one for each kind of room ---- */}}
+  {{ $featured := (where .Pages "Params.featured" true).ByDate.Reverse }}
   {{ with $featured }}
-  <section class="featured-talks">
-    <h2>Featured</h2>
-    <div class="talks-grid">
+  <section class="talks-featured" aria-labelledby="featured-heading">
+    <h2 id="featured-heading">Four talks to start with</h2>
+    <p class="talks-featured-intro">I picked one for each kind of audience I talk to.</p>
+    <ol>
       {{ range . }}
-      {{ $td := dict "title" .Title "event" (.Params.event | default "") "date" (dateFormat "Jan 2006" .Date) "location" (.Params.location | default "") "abstract" (.Params.abstract | default "") "recording_url" (.Params.recording_url | default "") "deck_url" (.Params.deck_url | default "") "event_url" (.Params.event_url | default "") "url" .RelPermalink "image" (.Params.image | default "") }}
-      <div class="talk-card talk-card-clickable"
-        data-talk="{{ $td | jsonify | base64Encode }}"
-        @click="modal = JSON.parse(atob($el.dataset.talk))"
-        @keydown.enter="modal = JSON.parse(atob($el.dataset.talk))"
-        tabindex="0"
-        role="button">
-        <div class="talk-card-visual">
-          {{ if .Params.image }}
-            <img src="{{ .Params.image }}" alt="{{ .Title }}" class="talk-card-thumb nozoom">
-          {{ else }}
-            {{ partial "talk-icon.html" .Params.topic }}
-          {{ end }}
-        </div>
-        <h3>{{ .Title }}</h3>
-        <div class="talk-meta">
-          {{ with .Params.event }}{{ . }}{{ end }}
-          {{ with .Params.date }} &middot; {{ dateFormat "Jan 2006" . }}{{ end }}
-        </div>
-        {{ with .Params.topic }}
-        <div class="talk-topics">
-          {{ range . }}<span class="topic-tag">{{ . }}</span>{{ end }}
-        </div>
+      <li>
+        <p class="featured-for">{{ .Params.featured_for }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="featured-event">{{ with .Params.event }}{{ . }} &middot; {{ end }}{{ dateFormat "January 2006" .Date }}</p>
+        <p class="featured-why">{{ .Params.featured_why }}</p>
+        {{ with .Params.featured_points }}
+        <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
         {{ end }}
-        <div class="talk-icons">
-          {{ with .Params.recording_url }}<span class="talk-icon-item">&#9654;&#xFE0E; Recording</span>{{ end }}
-          {{ with .Params.deck_url }}<span class="talk-icon-item">&#128196;&#xFE0E; Slides</span>{{ end }}
-        </div>
-      </div>
+        <p class="featured-links">
+          {{ with .Params.deck_url }}<a href="{{ . }}" target="_blank" rel="noopener">Slides</a>{{ end }}
+          {{ with .Params.recording_url }}<a href="{{ . }}" target="_blank" rel="noopener">Recording</a>{{ end }}
+          <a href="{{ .RelPermalink }}">Details</a>
+        </p>
+      </li>
       {{ end }}
-    </div>
+    </ol>
   </section>
   {{ end }}
 
-  {{/* ---- Topic filters + all talks (Alpine.js) ---- */}}
+  {{/* ---- Topic filters + all talks as a year index (Alpine.js) ---- */}}
   {{ $allTopics := slice }}
   {{ range .Pages }}
     {{ with .Params.topic }}
@@ -110,8 +56,8 @@
   {{ end }}
   {{ $uniqueTopics := $allTopics | uniq | sort }}
 
-  <section>
-    <h2 class="all-talks-heading">All talks</h2>
+  <section class="talks-index" aria-labelledby="all-talks-heading">
+    <h2 id="all-talks-heading">All talks</h2>
     <div class="topic-filters">
       <button class="filter-btn" :class="{ 'active': filter === 'all' }" @click="filter = 'all'">All</button>
       {{ range $uniqueTopics }}
@@ -121,42 +67,29 @@
       {{ end }}
     </div>
 
-    <div class="talks-grid talks-grid-compact">
-      {{ range .Pages.ByDate.Reverse }}
-      {{ $td := dict "title" .Title "event" (.Params.event | default "") "date" (dateFormat "Jan 2006" .Date) "location" (.Params.location | default "") "abstract" (.Params.abstract | default "") "recording_url" (.Params.recording_url | default "") "deck_url" (.Params.deck_url | default "") "event_url" (.Params.event_url | default "") "url" .RelPermalink "image" (.Params.image | default "") }}
-      <div class="talk-card talk-card-clickable"
-        data-talk="{{ $td | jsonify | base64Encode }}"
-        @click="modal = JSON.parse(atob($el.dataset.talk))"
-        @keydown.enter="modal = JSON.parse(atob($el.dataset.talk))"
-        tabindex="0"
-        role="button"
-        x-show="filter === 'all'{{ with .Params.topic }}{{ range . }} || filter === '{{ . }}'{{ end }}{{ end }}"
-        x-transition>
-        <div class="talk-card-visual">
-          {{ if .Params.image }}
-            <img src="{{ .Params.image }}" alt="{{ .Title }}" class="talk-card-thumb nozoom">
-          {{ else }}
-            {{ partial "talk-icon.html" .Params.topic }}
-          {{ end }}
-        </div>
-        <h3>{{ .Title }}</h3>
-        <div class="talk-meta">
-          {{ with .Params.event }}{{ . }}{{ end }}
-          {{ with .Params.date }} &middot; {{ dateFormat "Jan 2006" . }}{{ end }}
-          {{ with .Params.location }} &middot; {{ . }}{{ end }}
-        </div>
-        {{ with .Params.topic }}
-        <div class="talk-topics">
-          {{ range . }}<span class="topic-tag">{{ . }}</span>{{ end }}
-        </div>
+    {{ range .Pages.GroupByDate "2006" }}
+    {{ $yearTopics := slice }}
+    {{ range .Pages }}{{ with .Params.topic }}{{ range . }}{{ $yearTopics = $yearTopics | append . }}{{ end }}{{ end }}{{ end }}
+    <div class="talks-year" data-topics="{{ delimit ($yearTopics | uniq) "|" }}"
+      x-show="filter === 'all' || $el.dataset.topics.split('|').includes(filter)">
+      <h3>{{ .Key }}</h3>
+      <ul>
+        {{ range .Pages }}
+        {{ $td := dict "title" .Title "event" (.Params.event | default "") "date" (dateFormat "Jan 2006" .Date) "location" (.Params.location | default "") "abstract" (.Params.abstract | default "") "recording_url" (.Params.recording_url | default "") "deck_url" (.Params.deck_url | default "") "event_url" (.Params.event_url | default "") "url" .RelPermalink "image" (.Params.image | default "") }}
+        <li data-topics="{{ delimit (.Params.topic | default slice) "|" }}"
+          x-show="filter === 'all' || $el.dataset.topics.split('|').includes(filter)">
+          <button type="button" class="talk-row"
+            data-talk="{{ $td | jsonify | base64Encode }}"
+            @click="modal = JSON.parse(atob($el.dataset.talk))">
+            <span class="talk-row-title">{{ .Title }}</span>
+            <span class="talk-row-event">{{ with .Params.event }}{{ . }}{{ end }}{{ with .Params.location }} &middot; {{ . }}{{ end }}</span>
+            <span class="talk-row-icons">{{ with .Params.recording_url }}<span>Recording</span>{{ end }}{{ with .Params.deck_url }}<span>Slides</span>{{ end }}</span>
+          </button>
+        </li>
         {{ end }}
-        <div class="talk-icons">
-          {{ with .Params.recording_url }}<span class="talk-icon-item">&#9654;&#xFE0E; Recording</span>{{ end }}
-          {{ with .Params.deck_url }}<span class="talk-icon-item">&#128196;&#xFE0E; Slides</span>{{ end }}
-        </div>
-      </div>
-      {{ end }}
+      </ul>
     </div>
+    {{ end }}
   </section>
 
   {{/* ---- Modal overlay ---- */}}

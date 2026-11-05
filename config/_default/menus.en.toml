@@ -9,11 +9,6 @@
   weight = 10
 
 [[main]]
-  name = "Series"
-  url = "/series/"
-  weight = 20
-
-[[main]]
   name = "Now"
   url = "/now/"
   weight = 25

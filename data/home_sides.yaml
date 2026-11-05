@@ -1,0 +1,85 @@
+# Entries for the two columns on the homepage. `page` is a Hugo page path; `url` is an external link.
+# Cost entries lead with `chip` (the symptom as it looks in a cell). Value entries lead with `img`, or `chip` if there's no picture.
+cost:
+  - chip: "#N/A"
+    title: "VLOOKUP says it's not there, but it is"
+    body: "It's usually a space at the end of the cell that you can't see. TRIM() gets rid of it, and after that I'd go and find out where the space came from."
+    page: /series/20-this-is-why-your-vlookup-isnt-working
+    source: Video
+  - chip: "01/02/2026"
+    title: "Dates you can read two ways"
+    body: "01/02/2026 could be the 1st of February or the 2nd of January, depending on which country wrote it. This only happens from the 1st to the 12th of a month, so the bad ones slip past a spot check."
+    page: /series/28-01-02-2026-is-two-different-days
+    source: Video
+  - chip: "revisit next quarter"
+    title: "The number was right and got shelved anyway"
+    body: "The dashboard gets checked twice because a director doesn't believe it, and it turns out to be correct. Six weeks later it's still sitting there as a data quality issue."
+    page: /series/32-untrustworthy-is-not-a-diagnosis
+    source: Video
+  - chip: "CASE WHEN"
+    title: "Counting rules hidden in code"
+    body: "It was never agreed whether a client who moves council counts once or twice. Someone fixed a bug on a Friday afternoon and that fix has been the rule since."
+    page: /series/31-your-case-when-is-not-a-specification
+    source: Video
+  - chip: "Quick question?"
+    title: "Quick questions that keep coming back"
+    body: "You do it by hand as a favour, nobody writes it down, and then it stops working when that one person goes on leave. If someone asks for the same thing a second time, I'd give it an owner."
+    page: /series/29-theres-no-such-thing-as-a-quick-question
+    source: Video
+  - chip: "what's this tab?"
+    title: "No data dictionary"
+    body: "Start with one page that says what exists and what it means. You don't need a catalogue platform for that."
+    page: /series/26-if-you-dont-have-a-data-dictionary-start-here
+    source: Video
+  - chip: "no signal"
+    title: "Collecting data offline"
+    body: "DBBUDDY syncs offline ODK forms with cloud databases, so the data people collect in the field is compliant and correct when it gets there."
+    page: /talks/dbbuddy-offline-data-collection-for-impact
+    source: Talk
+  - chip: "n/a, -, 0, blank"
+    title: "Country water data for AQUASTAT"
+    body: "The country data in AQUASTAT was hard to compare and full of errors and gaps, so we built validation and quality control to get it into a state people could use."
+    page: /talks/making-international-development-data-not-useless
+    source: Talk
+
+value:
+  - img: img/new/manchester-covid-map.jpg
+    alt: "Map of Greater Manchester neighbourhoods coloured by recent COVID cases"
+    title: "A COVID map for an MP"
+    body: "An MP needed more detail than the national map gave (by LSOA, for Manchester, with a trend line for every area). I did it pro bono."
+    page: /blog/2020-09-30-interactive-covid-map-by-lsoa
+    source: Blog
+  - img: img/new/bulletChartR.jpg
+    alt: "Bullet chart of indicators against yearly targets with a line marking today"
+    title: "A bullet chart with a Today line"
+    body: "Being halfway to a target doesn't tell you much unless you know how far through the year you are, so we added a Today line to the bullet chart and put it in an R package."
+    page: /blog/2018-03-16-introducing-the-monitoring-and-evaluation-bullet-chart
+    source: Blog
+  - chip: "CEFR A1"
+    title: "Plain English summaries of official statistics"
+    body: "We used a language model to summarise official data on a social care portal in plain English for disabled people, and using batch mode halved the price."
+    page: /talks/from-fragmentation-to-transparency-using-ai-to-democratise-social-care-data
+    source: Talk
+  - img: img/new/knowledge_graph.png
+    alt: "Knowledge graph with coloured nodes joined by labelled arrows"
+    title: "Knowledge graphs from any PDF"
+    body: "The problem I was trying to solve was making a knowledge graph out of any corpus, so you feed in a PDF and a knowledge graph pops out, and then you can traverse it and ask it questions."
+    page: /talks/knowledge-graphs-but-like-for-everything
+    source: Talk
+  - img: img/new/trans.sankey.jpg
+    alt: "Sankey chart of water flowing between African countries"
+    title: "Who sends water to whom"
+    body: "The Sankey charts for AQUASTAT sort the countries automatically, so you can see which ones are water towers and which are downstream."
+    page: /blog/2015-03-04-transboundary-surface-water-flow
+    source: Blog
+  - img: img/new/dams-map.jpg
+    alt: "Globe covered with points marking dam locations"
+    title: "75,000 dams"
+    body: "I made this map while working out how to estimate evaporation from dams. ok, ok, ok... it's not REALLY 75,000, because the sources overlap."
+    page: /blog/2015-10-20-locations-for-75000-dams
+    source: Blog
+  - chip: "post-conflict"
+    title: "R is for Reconciliation"
+    body: "A talk about using R for data quality, automation and monitoring tools on reconciliation work in post-conflict Colombia."
+    page: /talks/r-is-for-reconciliation
+    source: Talk

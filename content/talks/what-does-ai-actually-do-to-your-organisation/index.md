@@ -12,6 +12,12 @@ abstract: >
   the human and organisational conditions needed for AI to add value, the real
   catastrophic risks that sit outside their control, and what to actually do next.
 featured: true
+featured_for: For leaders
+featured_why: "Staff are already using AI, so this talk is about what leaders can do about that."
+featured_points:
+- "What people and organisations need to have in place before AI adds anything"
+- "The catastrophic risks you can't control"
+- "What to do next"
 image: /img/talks/ai-masterclass-2x2.png
 status: upcoming
 ---

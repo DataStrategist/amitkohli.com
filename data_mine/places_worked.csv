@@ -1,0 +1,29 @@
+iso3,country,roles,project_country
+CHL,Chile,lived,
+GBR,United Kingdom,lived;technical;leadership,
+ITA,Italy,lived,
+GHA,Ghana,lived;field,Ghana
+USA,United States,lived;technical;leadership,
+URY,Uruguay,technical,
+MEX,Mexico,technical,
+DEU,Germany,technical,
+BGD,Bangladesh,field,Bangladesh
+PHL,Philippines,field,Philippines
+KEN,Kenya,field,Kenya
+COL,Colombia,field,Colombia
+IND,India,field,India
+HND,Honduras,field,Honduras
+PRY,Paraguay,field,Paraguay
+ETH,Ethiopia,leadership,Ethiopia
+TZA,Tanzania,leadership,Tanzania
+ZMB,Zambia,technical,Zambia
+UGA,Uganda,technical,Uganda
+KGZ,Kyrgyzstan,technical,Kyrgyzstan
+LBR,Liberia,technical,Liberia
+EGY,Egypt,technical,Egypt
+MOZ,Mozambique,technical,Mozambique
+JAM,Jamaica,technical,Jamaica
+MLI,Mali,technical,Mali
+BFA,Burkina Faso,technical,Burkina Faso
+LAO,Laos,technical,Laos
+MMR,Myanmar,technical,Myanmar

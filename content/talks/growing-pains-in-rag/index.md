@@ -10,5 +10,11 @@ abstract: "RAG sounds simple in the demo. In production it gets messy: chunking 
 recording_url: https://lu.ma/o2g8wuxr
 deck_url: https://amitkohli.com/decks/gpir/#/
 featured: true
+featured_for: For engineers
+featured_why: "This is the super-techie one, and I've given it three times, at Data Science Festival, AI Engineer London and LondonR."
+featured_points:
+- "Chunking strategies and retrieval failures"
+- "Hallucinations on your own data"
+- "Latency and cost once it's in production"
 image: /decks/gpir/Files/Growing%20Pains%20in%20RAG-20250107224554817.webp
 ---
