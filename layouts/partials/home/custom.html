@@ -32,7 +32,7 @@
       <article class="story-panel" data-step="0">
         <div class="story-body">
           <h2>Let's see what's here.</h2>
-          <p>Someone rings me about a pile of data that won't stand up, and I always start by having a good look at it. Here's 200 people and their average, and on average everyone's fine! Then I filter on something as simple as who contacted us twice, and a shape falls out with the average sitting in the empty middle of it.</p>
+          <p>When I get a new dataset I always start by having a good look at it. Here's 200 people and their average, and on average everyone's fine! Then I filter on something as simple as who contacted us twice, and they form a diamond with the average in the middle, where almost none of them are.</p>
           {{ with $ep23 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
         </div>
         <figure class="scene">
@@ -49,7 +49,7 @@
       <article class="story-panel" data-step="1">
         <div class="story-body">
           <h2>Why do you want a warehouse?</h2>
-          <p>They're usually right that something's wrong, the reports really don't match and someone has already got a quote for fixing it. I ask why a few more times, which gets annoying, I know. It tends to end at a number that three teams use and none of them looks after.</p>
+          <p>They're usually right that something's wrong, the reports really don't match and someone has already got a quote for fixing it. I ask why a few more times, and it tends to end at a number that three teams use and none of them looks after.</p>
           {{ with $ep02 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: how a 'quick Excel' turns into a project that fails</a></p>{{ end }}
         </div>
         <figure class="scene">
@@ -62,8 +62,8 @@
       <article class="story-panel" data-step="2">
         <div class="story-body">
           <h2>Where does this number come from?</h2>
-          <p>We trace each input back to where it came from and who looks after it, and most of them turn out fine. Then there's the one that decides whether someone who moved council mid-year counts once or twice, and it turns out that was just what fixed a bug on a Friday afternoon. That one gets written down in a document people can read and argue with.</p>
-          {{ with $ep31 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
+          <p>We trace each input back to where it came from and who looks after it, and most of them turn out fine. Then there's the one that decides whether someone who moved council mid-year counts once or twice, which was never agreed and came from a bug fix on a Friday afternoon. That one gets written down in a document people can read and argue with.</p>
+          {{ with $ep31 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: a counting rule that was never agreed</a></p>{{ end }}
         </div>
         <figure class="scene">
           {{ $a := "Three inputs feed a switch that sets a number. Two now show a source and an owner. The third is a bug fix from one Friday with no owner." }}
@@ -87,8 +87,8 @@
 
       <article class="story-panel" data-step="4">
         <div class="story-body">
-          <h2>Timestamps don't know it's Friday.</h2>
-          <p>Plot raw attendance by date and it looks flat, and that's how perfectly good data gets written off as not ready for AI. Counts don't know that three is the threshold, but the people running the sessions do. Put that in and the step shows up!</p>
+          <h2>Behaviour changes at three sessions.</h2>
+          <p>Plot raw attendance by date and it looks flat, so people write off perfectly good data as not ready for AI. The people running the sessions know three is the threshold. When we add that as a column the step shows up!</p>
           {{ with $ep13 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
         </div>
         <figure class="scene">
@@ -101,7 +101,7 @@
       <article class="story-panel" data-step="5">
         <div class="story-body">
           <h2>Someone's still doing this by hand.</h2>
-          <p>It usually works, that's the annoying part, right up until the one person who knows the steps goes on holiday. I like each job on a schedule with a green or red light, and a bad run should stop where it is. Back in 2016 I built a page that did this for my R scripts and called it the CommandCenter2000!!! Yes, it's Y2K compliant!</p>
+          <p>It usually works, but then the one person who knows the steps goes on holiday. I like each job on a schedule with a green or red light, and a bad run should stop where it is. Back in 2016 I built a page that showed those lights for my R scripts and called it the CommandCenter2000!!! Yes, it's Y2K compliant!</p>
           {{ with $commandCenter }}<p class="story-link"><a href="{{ .RelPermalink }}">Read: {{ .Title }}</a> or <a href="https://github.com/DataStrategist/CommandCenter" target="_blank" rel="noopener">the code</a></p>{{ end }}
         </div>
         <figure class="scene">
@@ -114,7 +114,7 @@
       <article class="story-panel" data-step="6">
         <div class="story-body">
           <h2>The AI only sees what it needs.</h2>
-          <p>Most AI setups get full access to email and files on day one, with nothing checking what happens with any of it. I'd rather start it the way you'd start a new employee, with minimal permissions and a written record of what actually happened. Each door opens once the log has earned it, which is slow, and I'm fine with that.</p>
+          <p>I set up an AI tool the way you'd start a new employee, with minimal permissions and a written record of what actually happened. It gets more access as that record builds up, and that takes a while.</p>
           {{ with $ep27 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
         </div>
         <figure class="scene">
@@ -163,7 +163,7 @@
   <section class="home-map" aria-labelledby="map-heading">
     <div class="home-section-head">
       <p class="story-kicker">Countries</p>
-      <h2 id="map-heading">I've had this phone call in a lot of countries</h2>
+      <h2 id="map-heading">The countries I've lived and worked in</h2>
       <p>Some of these I just lived in. In the others I was out in the field, building the technical side or leading the work. Pick a type of work, or hover over or tap a country.</p>
     </div>
     <div class="map-filters" role="group" aria-label="Filter by type of work"></div>
@@ -191,7 +191,7 @@
   </section>
 
   <section class="value-cards">
-    <h2 class="home-close">If you've got a pile of data that won't stand up, I'd love to hear about it</h2>
+    <h2 class="home-close">If your data's in a mess, I'd love to hear about it</h2>
     <div class="card-grid">
       <a href="{{ "talks/" | relURL }}" class="value-card">
         <h3>Speaking</h3>
