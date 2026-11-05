@@ -1,0 +1,312 @@
+{{/* The house. One scene, drawn at a given state. Args: s (state, 0 to 21), live (bool), label.
+     The svg carries a class for every state reached so far (r0 r1 r2 ...), and the CSS reads
+     those, so the same markup is both the animated stage and the static stacked pictures.
+     .inN is hidden until state N, .outN is hidden from state N.
+     States: 0-2 dots, 3-5 digging, 6-8 sources, 9-11 pulled back, 12-14 stairs, 15-17 pipes,
+     18-21 keys and doors. */}}
+{{- $s := .s -}}
+{{- $live := .live -}}
+{{- $d := site.Data.home_reno -}}
+<svg class="reno{{ range seq 0 $s }} r{{ . }}{{ end }}" viewBox="0 0 720 640" focusable="false"{{ if $live }} aria-hidden="true"{{ else }} role="img" aria-label="{{ .label }}"{{ end }}>
+  <g class="world">
+    <rect class="earth" x="-1000" y="430" width="2800" height="900"/>
+
+    {{- if or $live (le $s 2) }}
+    <g class="out2">
+      <line class="axis" x1="44" y1="24" x2="44" y2="430"/>
+      <text class="t t-small" x="54" y="32">Hours of support a week</text>
+      <text class="t t-small" x="676" y="452" text-anchor="end">Months on the waiting list</text>
+      <text class="t t-small t-muted" x="54" y="452">Each dot is one person</text>
+    </g>
+    {{- end }}
+
+    {{- if or $live (ge $s 3) }}
+    <g class="band band1">
+      <rect x="190" y="449" width="340" height="50"/>
+      <text class="t out6" x="360" y="479" text-anchor="middle">The reports don't match</text>
+    </g>
+    <g class="band band2">
+      <rect x="190" y="499" width="340" height="50"/>
+      <text class="t out6" x="360" y="529" text-anchor="middle">Three teams, three versions of the number</text>
+    </g>
+    <g class="band band3">
+      <rect x="190" y="549" width="340" height="55"/>
+      <text class="t t-root out6" x="360" y="582" text-anchor="middle">No one owns the number</text>
+    </g>
+    <text class="t t-why in3 out6" x="176" y="480" text-anchor="end">Why?</text>
+    <text class="t t-why in4 out6" x="176" y="530" text-anchor="end">Why?</text>
+    <text class="t t-why in5 out6" x="176" y="583" text-anchor="end">Why?</text>
+    <path class="wall-line in6" d="M196 449V598H524V449"/>
+    {{- end }}
+
+    {{- if or $live (and (ge $s 6) (le $s 11)) }}
+    <g class="ghosts in10 out12">
+      <path d="M190 270L-30 350V430M-30 345L-200 388V430"/>
+      <path d="M530 250L740 340V430"/>
+    </g>
+    <g class="lean lean-l in9">
+      <path class="shed" d="M190 270L-30 350V430H190Z"/>
+      <path class="shed" d="M-30 345L-200 388V430H-30Z"/>
+      <path class="prop" d="M-30 345L190 222"/>
+      <text class="t t-big" x="88" y="386" text-anchor="middle">Report for a board</text>
+      <text class="t t-big" x="88" y="412" text-anchor="middle">that stopped meeting</text>
+      <text class="t t-big" x="-115" y="412" text-anchor="middle">The export</text>
+    </g>
+    <g class="lean lean-r in9">
+      <path class="shed" d="M530 250L740 340V430H530Z"/>
+      <path class="prop" d="M740 336L530 200"/>
+      <text class="t t-big" x="630" y="376" text-anchor="middle">Workaround for</text>
+      <text class="t t-big" x="630" y="400" text-anchor="middle">the workaround</text>
+    </g>
+    {{- end }}
+
+    <line class="ground" x1="-1000" y1="430" x2="1800" y2="430"/>
+    <rect class="slab in6" x="190" y="432" width="340" height="17"/>
+
+    {{- if or $live (ge $s 6) }}
+    <g class="house">
+      <rect class="rooms in21" x="202" y="196" width="316" height="234"/>
+      <rect class="rooms in21" x="202" y="449" width="316" height="149"/>
+      <rect class="wall wall-l" x="190" y="190" width="12" height="240"/>
+      <rect class="wall wall-r" x="518" y="190" width="12" height="240"/>
+    </g>
+    {{- end }}
+
+    {{- if or $live (and (ge $s 6) (le $s 8)) }}
+    <g class="in6 out9">
+      <g class="feed-q out7">
+        <text class="t t-q" x="282" y="246" text-anchor="middle">?</text>
+        <text class="t t-q" x="282" y="316" text-anchor="middle">?</text>
+      </g>
+      <text class="t t-q out8" x="282" y="386" text-anchor="middle">?</text>
+      <path class="wire out7" d="M302 234H362V290H378M302 304H378"/>
+      <path class="wire out8" d="M302 374H362V318H378"/>
+      <path class="wire wire-ok in7" d="M352 234H362V290H378M352 304H378"/>
+      <path class="wire wire-bad in8" d="M352 374H362V318H378"/>
+      <g class="in7">
+        <rect class="tag" x="212" y="212" width="140" height="44" rx="4"/>
+        <text class="t t-tag" x="222" y="231">Case system</text>
+        <text class="t t-tag t-muted" x="222" y="247">owner: service manager</text>
+      </g>
+      <g class="in7 tag-late">
+        <rect class="tag" x="212" y="282" width="140" height="44" rx="4"/>
+        <text class="t t-tag" x="222" y="301">Monthly return</text>
+        <text class="t t-tag t-muted" x="222" y="317">owner: performance team</text>
+      </g>
+      <g class="in8">
+        <rect class="tag tag-bad" x="212" y="352" width="140" height="44" rx="4"/>
+        <text class="t t-tag" x="222" y="371">A bug fix, one Friday</text>
+        <text class="t t-tag t-bad" x="222" y="387">owner: no one, yet</text>
+      </g>
+      <text class="t t-tag t-muted" x="378" y="262">moved council mid-year</text>
+      <path class="wire" d="M438 304H448"/>
+      <rect class="tag" x="448" y="280" width="60" height="48" rx="4"/>
+      <text class="t t-num" x="478" y="313" text-anchor="middle">412</text>
+      <text class="t t-tag t-bad in8" x="478" y="344" text-anchor="middle">431 if flipped</text>
+    </g>
+    {{- end }}
+
+    {{- if or $live (ge $s 6) }}
+    <g class="sw in6">
+      <rect class="sw-box" x="378" y="270" width="60" height="68" rx="5"/>
+      <circle class="sw-pin" cx="392" cy="304" r="4"/>
+      <circle class="sw-pin" cx="428" cy="286" r="2.5"/>
+      <circle class="sw-pin" cx="428" cy="322" r="2.5"/>
+      <line class="sw-lever" x1="392" y1="304" x2="426" y2="288"/>
+      <text class="t t-tag out9" x="424" y="281" text-anchor="end">once</text>
+      <text class="t t-tag out9" x="424" y="334" text-anchor="end">twice</text>
+    </g>
+    {{- end }}
+
+    {{- if or $live (ge $s 11) }}
+    <g class="frame-up in11">
+      <rect class="joist" x="202" y="296" width="190" height="8"/>
+      <rect class="joist" x="470" y="296" width="48" height="8"/>
+    </g>
+    <g class="roof">
+      <path class="roof-body" d="M166 196L360 84L554 196Z"/>
+      <path class="roof-truss" d="M360 84V196M262 140V196M458 140V196"/>
+      <rect class="joist" x="190" y="190" width="340" height="6"/>
+    </g>
+    {{- end }}
+
+    {{- if or $live (eq $s 11) }}
+    <g class="loads">
+      <path pathLength="1" d="M350 100L212 180V590"/>
+      <path pathLength="1" d="M370 100L508 180V590"/>
+      <path class="load-head" d="M203 584L212 600L221 584Z"/>
+      <path class="load-head" d="M499 584L508 600L517 584Z"/>
+    </g>
+    {{- end }}
+
+    {{- if or $live (ge $s 12) }}
+    <g class="stairs in14">
+      {{- range seq 0 5 }}
+      {{- $h := mul 21.67 (add . 1) }}
+      <rect style="{{ printf "--i:%d" . | safeCSS }}" x="{{ add 254 (mul . 36) }}" y="{{ sub 430 $h }}" width="36" height="{{ $h }}"/>
+      {{- end }}
+    </g>
+    {{- end }}
+
+    {{- if or $live (and (ge $s 12) (le $s 14)) }}
+    <g class="chart in12 out15">
+      <g class="out14">
+        <line class="axis" x1="228" y1="408" x2="508" y2="408"/>
+        <text class="t t-tag t-muted" x="228" y="322">Chance of still coming</text>
+        <g class="out13">
+          <text class="t t-tag t-muted" x="228" y="422">Jan</text>
+          <text class="t t-tag t-muted" x="368" y="422" text-anchor="middle">Attendance by date</text>
+          <text class="t t-tag t-muted" x="508" y="422" text-anchor="end">Dec</text>
+        </g>
+        <g class="in13">
+          {{- range seq 1 6 }}
+          <text class="t t-tag t-muted" x="{{ add 215 (mul . 45) }}" y="422" text-anchor="middle">{{ . }}</text>
+          {{- end }}
+          <text class="t t-tag t-muted" x="506" y="400" text-anchor="end">sessions attended</text>
+        </g>
+      </g>
+      <path class="step in13" pathLength="1" d="M240 396H326V326H506"/>
+      <text class="t t-tag t-good in13 out14" x="334" y="352">three sessions</text>
+      <g class="att">
+        {{- range $d.attendance }}
+        <circle cx="{{ .x }}" cy="{{ .y }}" r="4" style="{{ printf "--x:%gpx;--y:%gpx;--d:%gs" .fx .fy .d | safeCSS }}"/>
+        {{- end }}
+      </g>
+    </g>
+    {{- end }}
+
+    {{- if or $live (ge $s 15) }}
+    {{- if or $live (eq $s 15) }}
+    <g class="crew in15 out16">
+      <text class="t t-tag t-muted" x="360" y="480" text-anchor="middle">Every Monday, by hand</text>
+      {{- range $i, $x := slice 232 292 352 412 }}
+      <g>
+        <circle class="crew-head" cx="{{ $x }}" cy="528" r="8"/>
+        <path class="crew-body" d="{{ printf "M%d 536V570L%d 596M%d 570L%d 596M%d 546L%d 556L%d 548" $x (sub $x 9) $x (add $x 9) $x (add $x 28) $x }}"/>
+      </g>
+      {{- end }}
+      {{- range $i, $x := slice 262 322 382 }}
+      <g class="bucket" style="{{ printf "--i:%d" $i | safeCSS }}">
+        <path d="{{ printf "M%d 552H%dL%d 572H%dZ" (sub $x 10) (add $x 10) (add $x 7) (sub $x 7) }}"/>
+        <path class="bucket-handle" d="{{ printf "M%d 552Q%d 540 %d 552" (sub $x 10) $x (add $x 10) }}"/>
+      </g>
+      {{- end }}
+    </g>
+    {{- end }}
+    <g class="plumbing in16">
+      {{- range $i, $y := slice 482 525 568 }}
+      <g class="pipe{{ if eq $i 1 }} pipe-bad{{ end }}">
+        <path class="pipe-case" d="{{ printf "M-1000 %dH352" $y }}"/>
+        <path class="pipe-flow pipe-up" d="{{ printf "M-1000 %dH300" $y }}"/>
+        <path class="pipe-flow pipe-down" d="{{ printf "M312 %dH352" $y }}"/>
+        <circle class="light" cx="282" cy="{{ sub $y 14 }}" r="5"/>
+        <path class="valve-body" d="{{ printf "M298 %dV%dL314 %dV%dZ" (sub $y 8) (add $y 8) (sub $y 8) (add $y 8) }}"/>
+        <line class="valve-handle" x1="306" y1="{{ $y }}" x2="306" y2="{{ sub $y 15 }}" style="{{ printf "--y:%dpx" $y | safeCSS }}"/>
+      </g>
+      {{- end }}
+      <text class="t t-tag t-muted" x="212" y="472">06:00</text>
+      <text class="t t-tag t-muted" x="212" y="515">07:00</text>
+      <text class="t t-tag t-muted" x="212" y="558">07:30</text>
+      <g class="fusebox">
+        <rect x="352" y="458" width="158" height="134" rx="4"/>
+        <text class="t t-fuse" x="431" y="477" text-anchor="middle">CommandCenter2000!!!</text>
+        <line x1="362" y1="485" x2="500" y2="485"/>
+        <text class="t t-mini t-muted" x="362" y="498">thing</text>
+        <text class="t t-mini t-muted" x="432" y="498" text-anchor="middle">lastRun</text>
+        <text class="t t-mini t-muted" x="500" y="498" text-anchor="end">status</text>
+        <text class="t t-mini" x="362" y="515">intake</text>
+        <text class="t t-mini" x="432" y="515" text-anchor="middle">0.1</text>
+        <circle class="light" cx="493" cy="511" r="5"/>
+        <text class="t t-mini" x="362" y="533">returns</text>
+        <text class="t t-mini" x="432" y="533" text-anchor="middle">0.1</text>
+        <circle class="light light-bad" cx="493" cy="529" r="5"/>
+        <text class="t t-mini" x="362" y="551">finance</text>
+        <text class="t t-mini" x="432" y="551" text-anchor="middle">0.1</text>
+        <circle class="light" cx="493" cy="547" r="5"/>
+        <text class="t t-mini t-quote" x="431" y="577" text-anchor="middle">Yes, it's Y2K compliant!</text>
+      </g>
+    </g>
+    {{- end }}
+
+    {{- if or $live (ge $s 18) }}
+    <g class="attic in18">
+      {{- range $i, $name := slice "Read" "Draft" "Send" }}
+      {{- $x := add 368 (mul $i 46) }}
+      <g class="door door{{ $i }}">
+        <rect class="door-gap" x="{{ $x }}" y="218" width="40" height="78"/>
+        <rect class="door-leaf" x="{{ $x }}" y="218" width="40" height="78" style="{{ printf "transform-origin:%dpx 257px" $x | safeCSS }}"/>
+        <g class="lock">
+          <path class="lock-loop" d="{{ printf "M%d 256V251A5 5 0 0 1 %d 251V256" (add $x 15) (add $x 25) }}"/>
+          <rect x="{{ add $x 12 }}" y="255" width="16" height="13" rx="2"/>
+        </g>
+        <text class="t t-mini" x="{{ add $x 20 }}" y="212" text-anchor="middle">{{ $name }}</text>
+      </g>
+      {{- end }}
+      <g class="book in19">
+        <path class="book-stand" d="M312 276V296M296 296H328"/>
+        <path class="book-page" d="M262 216Q286 208 312 218V278Q286 268 262 276Z"/>
+        <path class="book-page" d="M362 216Q338 208 312 218V278Q338 268 362 276Z"/>
+        {{- range $i, $e := slice "wk1 read ok" "wk2 read ok" "wk3 read ok" }}
+        <text class="t t-log" style="{{ printf "--i:%d" $i | safeCSS }}" x="267" y="{{ add 232 (mul $i 14) }}">{{ $e }}</text>
+        {{- end }}
+        {{- range $i, $e := slice "wk4 draft ok" "wk5 draft ok" "wk6 draft ok" }}
+        <text class="t t-log" style="{{ printf "--i:%d" (add $i 3) | safeCSS }}" x="316" y="{{ add 232 (mul $i 14) }}">{{ $e }}</text>
+        {{- end }}
+      </g>
+      <g class="robot">
+        <path class="robot-line" d="M225 226V218M216 282V296M234 282V296"/>
+        <circle class="robot-dot" cx="225" cy="216" r="2.5"/>
+        <rect class="robot-part" x="211" y="226" width="28" height="20" rx="5"/>
+        <rect class="robot-part" x="208" y="249" width="34" height="34" rx="5"/>
+        <circle class="robot-dot" cx="219" cy="236" r="2"/>
+        <circle class="robot-dot" cx="231" cy="236" r="2"/>
+        <path class="robot-line" d="M242 258H256"/>
+      </g>
+      <g class="keys">
+        <text class="t t-mini t-bad" x="262" y="250">every key</text>
+        <circle class="key-ring" cx="258" cy="262" r="5"/>
+        {{- range $i, $a := slice -64 -32 0 32 64 }}
+        <g class="key" style="{{ printf "--i:%d;--a:%ddeg" $i $a | safeCSS }}">
+          <path d="M258 267V286M258 283H263M258 278H262"/>
+          <circle cx="258" cy="290" r="3"/>
+        </g>
+        {{- end }}
+      </g>
+    </g>
+    {{- end }}
+
+    {{- if or $live (and (ge $s 3) (le $s 10)) }}
+    <g class="shiny">
+      <path class="shiny-body" d="M215 352L360 240L505 352Z"/>
+      <path class="shiny-glint" d="M262 322L298 282M284 330L316 294"/>
+      <text class="t t-shiny" x="360" y="340" text-anchor="middle">Data warehouse</text>
+    </g>
+    {{- end }}
+
+    {{- if or $live (le $s 5) }}
+    <g class="dots out6">
+      <g>
+        {{- range $d.grey }}
+        <circle class="d-grey" cx="{{ .x }}" cy="{{ .y }}" r="4.5" style="{{ printf "--x:%gpx;--y:%gpx;--d:%gs" .fx .fy .d | safeCSS }}"/>
+        {{- end }}
+      </g>
+      <g class="rot">
+        {{- range $d.tint }}
+        <circle class="d-tint" cx="{{ .x }}" cy="{{ .y }}" r="4.5" style="{{ printf "--tx:%gpx;--ty:%gpx;--x:%gpx;--y:%gpx;--d:%gs" .tx .ty .fx .fy .d | safeCSS }}"/>
+        {{- end }}
+      </g>
+    </g>
+    {{- end }}
+
+    {{- if or $live (le $s 2) }}
+    <g class="out2">
+      <path class="avg" d="M350 205L370 225M370 205L350 225"/>
+      <text class="t t-avg" x="360" y="248" text-anchor="middle">average of all 200</text>
+    </g>
+    <g class="in1 out2">
+      <rect class="chip" x="400" y="16" width="268" height="36" rx="18"/>
+      <text class="t t-chip" x="534" y="39" text-anchor="middle">Filter: contacted us twice</text>
+    </g>
+    {{- end }}
+  </g>
+</svg>

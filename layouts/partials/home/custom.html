@@ -1,16 +1,14 @@
 {{/* Custom homepage: hero, scroll story, world map, ontology network, next steps.
      Behaviour lives in assets/js/home.js. Without JS, or with reduced motion, the
      story renders as plain stacked sections. */}}
-{{ $ep01 := site.GetPage "/series/01-your-excel-file-is-doing-three-jobs-and-failing-at-all-of-them" }}
 {{ $ep02 := site.GetPage "/series/02-how-a-quick-excel-becomes-a-500k-data-project-that-fails" }}
 {{ $ep05 := site.GetPage "/series/05-knowledge-graphs-101-mapping-52-weeks-of-data-concepts" }}
-{{ $ep20 := site.GetPage "/series/20-this-is-why-your-vlookup-isnt-working" }}
-{{ $ep21 := site.GetPage "/series/21-how-to-know-when-your-spreadsheet-has-outgrown-excel" }}
-{{ $ep30 := site.GetPage "/series/30-one-row-per-what" }}
+{{ $ep13 := site.GetPage "/series/13-raw-data-has-no-common-sense" }}
+{{ $ep23 := site.GetPage "/series/23-the-problem-with-averages" }}
+{{ $ep27 := site.GetPage "/series/27-scaffolding-for-ai" }}
 {{ $ep31 := site.GetPage "/series/31-your-case-when-is-not-a-specification" }}
-{{ $ep32 := site.GetPage "/series/32-untrustworthy-is-not-a-diagnosis" }}
-{{ $talkEarl := site.GetPage "/talks/from-fragmentation-to-transparency-using-ai-to-democratise-social-care-data" }}
-{{ $talkRag := site.GetPage "/talks/growing-pains-in-rag" }}
+{{ $talkUseless := site.GetPage "/talks/data-is-still-useless" }}
+{{ $commandCenter := site.GetPage "/blog/2016-05-29-track-your-local-r-scheduled-tasks-with-commandcenter2000" }}
 {{ $taxi := site.GetPage "/blog/2015-11-16-10-things-you-didnt-know-about-taxi-costs-in-accra" }}
 {{ $flicks := site.GetPage "/blog/2015-10-13-chick-flicks-vs-action-movies" }}
 {{ $chords := site.GetPage "/blog/2015-03-01-chord-progressions-of-5-000-songs" }}
@@ -29,160 +27,105 @@
 
   <section class="story" aria-label="How I work">
     <div class="story-frame" data-step="0">
-      <div class="story-split-bg" aria-hidden="true"><span></span><span></span></div>
+      <div class="story-stage" aria-hidden="true">{{ partial "home/reno-scene.html" (dict "s" 0 "live" true) }}</div>
 
       <article class="story-panel" data-step="0">
         <div class="story-body">
-          <p class="story-kicker">Day one</p>
-          <h2>How many people did we help?</h2>
-          <p>I usually start with simple stuff, like can we count the basic things, does the person making the decision have what they need, and what do the top-level numbers say.</p>
-          <p>At some point someone opens a spreadsheet. Every organisation seems to have one, and I'd call it a production system.</p>
-          {{ with $ep01 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
+          <h2>Let's see what's here.</h2>
+          <p>Someone rings me about a pile of data that won't stand up, and I always start by having a good look at it. Here's 200 people and their average, and on average everyone's fine! Then I filter on something as simple as who contacted us twice, and a shape falls out with the average sitting in the empty middle of it.</p>
+          {{ with $ep23 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
         </div>
         <figure class="scene">
-          <div class="sheet">
-            <p class="sheet-bar">helpline_FINAL_v3_USE THIS ONE.xlsx</p>
-            <p class="sheet-formula"><span>fx</span><code>=COUNTA(B3:B5)</code></p>
-            <table class="sheet-grid">
-              <tr class="sheet-warn"><th>1</th><td colspan="3">DO NOT TOUCH</td><td></td></tr>
-              <tr class="sheet-head"><th>2</th><td>Day</td><td>Caller</td><td>Reason</td><td></td></tr>
-              <tr><th>3</th><td>Mon</td><td>J. Smith</td><td>Housing</td><td></td></tr>
-              <tr><th>4</th><td>Thu</td><td>J. Smith</td><td>Something else</td><td></td></tr>
-              <tr><th>5</th><td>Fri</td><td>J. Smith</td><td>No one called back</td><td></td></tr>
-              <tr><th>6</th><td></td><td></td><td></td><td></td></tr>
-              <tr class="sheet-total"><th>7</th><td colspan="2">People helped</td><td><b class="cell-hit">3</b></td><td></td></tr>
-            </table>
+          {{ $a1 := "Illustrative scatter of 200 people. A filter tints one group, which forms a diamond around the average." }}
+          {{ $a2 := "The same dots after the diamond has turned square and lain flat along the ground, with the other dots heaped on top." }}
+          <div class="scene-pair">
+            {{ partial "home/reno-scene.html" (dict "s" 1 "live" false "label" $a1) }}
+            {{ partial "home/reno-scene.html" (dict "s" 2 "live" false "label" $a2) }}
           </div>
+          <figcaption class="scene-note">Illustrative data, 200 made-up people. <span>The filtered group forms a diamond around the average, then it turns into a square and settles on the ground.</span></figcaption>
         </figure>
       </article>
 
       <article class="story-panel" data-step="1">
         <div class="story-body">
-          <p class="story-kicker">The first thing I find</p>
-          <h2>The three rows are the same person</h2>
-          <p>It's the same person calling three times about two issues, and nothing looks broken. The table logs calls, and we were asking it how many people there were.</p>
-          <p>A lot of the time when someone tells me the data is wrong, it's because the table is counting something other than what they asked about.</p>
-          {{ with $ep30 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
+          <h2>Why do you want a warehouse?</h2>
+          <p>They're usually right that something's wrong, the reports really don't match and someone has already got a quote for fixing it. I ask why a few more times, which gets annoying, I know. It tends to end at a number that three teams use and none of them looks after.</p>
+          {{ with $ep02 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: how a 'quick Excel' turns into a project that fails</a></p>{{ end }}
         </div>
         <figure class="scene">
-          <div class="sheet">
-            <p class="sheet-bar">helpline_FINAL_v3_USE THIS ONE.xlsx</p>
-            <p class="sheet-formula"><span>fx</span><code>=COUNTA(UNIQUE(B3:B5))</code></p>
-            <div class="sheet-rows">
-              <table class="sheet-grid">
-                <tr class="sheet-warn"><th>1</th><td colspan="3">DO NOT TOUCH</td><td></td></tr>
-                <tr class="sheet-head"><th>2</th><td>Day</td><td>Caller</td><td>Reason</td><td></td></tr>
-                <tr class="sheet-same"><th>3</th><td>Mon</td><td>J. Smith</td><td>Housing</td><td></td></tr>
-                <tr class="sheet-same"><th>4</th><td>Thu</td><td>J. Smith</td><td>Something else</td><td></td></tr>
-                <tr class="sheet-same"><th>5</th><td>Fri</td><td>J. Smith</td><td>No one called back</td><td></td></tr>
-                <tr><th>6</th><td></td><td></td><td></td><td></td></tr>
-                <tr class="sheet-total"><th>7</th><td colspan="2">People helped</td><td><s>3</s> <b class="cell-fixed">1</b></td><td></td></tr>
-              </table>
-              <p class="sheet-bracket"><span>1 person, 2 issues</span></p>
-            </div>
-          </div>
+          {{ $a := "A shiny data warehouse roof balanced on a heap of dots, with three layers dug out below the ground. The bottom layer reads: no one owns the number." }}
+          {{ partial "home/reno-scene.html" (dict "s" 5 "live" false "label" $a) }}
+          <figcaption class="scene-note">Illustrative. <span>A shiny roof has landed on the heap, and three rounds of why have dug down to the layer underneath.</span></figcaption>
         </figure>
       </article>
 
       <article class="story-panel" data-step="2">
         <div class="story-body">
-          <p class="story-kicker">Then the next problem</p>
-          <h2>The population column has five different names</h2>
-          <p>To turn a count into a rate you need the population, so you pull it from the returns. All five of these headers are the same column, and they're real, I put them on a slide at EARL in 2025.</p>
-          <p>The people who set this up were running a process or filing a return, so they weren't thinking about your question.</p>
-          {{ with $talkEarl }}<p class="story-link"><a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a></p>{{ end }}
+          <h2>Where does this number come from?</h2>
+          <p>We trace each input back to where it came from and who looks after it, and most of them turn out fine. Then there's the one that decides whether someone who moved council mid-year counts once or twice, and it turns out that was just what fixed a bug on a Friday afternoon. That one gets written down in a document people can read and argue with.</p>
+          {{ with $ep31 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
         </div>
         <figure class="scene">
-          <div class="sheet">
-            <p class="sheet-bar">helpline_FINAL_v3_USE THIS ONE.xlsx</p>
-            <p class="sheet-formula"><span>fx</span><code>=EXACT(B3, "Total Population")</code></p>
-            <table class="sheet-grid sheet-match">
-              <tr class="sheet-warn sheet-touched"><th>1</th><td colspan="3">DO NOT TOUCH</td></tr>
-              <tr class="sheet-head"><th>2</th><td>File</td><td>Column header</td><td>Match?</td></tr>
-              <tr style="--i:0"><th>3</th><td>Return 1</td><td>Total Population</td><td><b class="cell-fixed">TRUE</b></td></tr>
-              <tr style="--i:1"><th>4</th><td>Return 2</td><td>Total Population<sup>12</sup></td><td><b class="cell-bad">FALSE</b></td></tr>
-              <tr style="--i:2"><th>5</th><td>Return 3</td><td>Total Population *</td><td><b class="cell-bad">FALSE</b></td></tr>
-              <tr style="--i:3"><th>6</th><td>Return 4</td><td>total population</td><td><b class="cell-bad">FALSE</b></td></tr>
-              <tr style="--i:4"><th>7</th><td>Return 5</td><td>total_population</td><td><b class="cell-bad">FALSE</b></td></tr>
-              <tr class="sheet-total" style="--i:5"><th>8</th><td colspan="2">Rate per 100,000</td><td><b class="cell-bad">#REF!</b></td></tr>
-            </table>
-            <p class="sheet-comment">Looks like scrolling this page broke it, sorry!</p>
-          </div>
+          {{ $a := "Three inputs feed a switch that sets a number. Two now show a source and an owner. The third is a bug fix from one Friday with no owner." }}
+          {{ partial "home/reno-scene.html" (dict "s" 8 "live" false "label" $a) }}
+          <figcaption class="scene-note">Illustrative. <span>Three question marks feeding a switch have become named sources, and the last one is a Friday bug fix.</span></figcaption>
         </figure>
       </article>
 
       <article class="story-panel" data-step="3">
         <div class="story-body">
-          <p class="story-kicker">After that</p>
-          <h2>Working out why it's failing</h2>
-          <p>It could be governance, tools or tech. I have to work out which one first, since each has a different fix. Most data problems turn out to be people and process problems wearing a spreadsheet costume.</p>
-          {{ with $ep32 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
+          <h2>What are we trying to do here?</h2>
+          <p>From further back you can see everything that got added because it was easier than asking, and how much of it is leaning on the rest. Once we've agreed what the organisation is actually trying to do, a lot of that can go. I've got a whole talk on why data is still very difficult to turn into action.</p>
+          {{ with $talkUseless }}<p class="story-link"><a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a></p>{{ end }}
         </div>
         <figure class="scene">
-          <div class="stickies">
-            <div class="sticky sticky-gov" style="--i:0">
-              <h3>Governance</h3>
-              <p>A CASE WHEN someone wrote on a Friday ended up deciding who gets counted.</p>
-              <p class="sticky-fix">Fix: write the rule down in a document people can read and argue with</p>
-              {{ with $ep31 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch</a>{{ end }}
-            </div>
-            <div class="sticky sticky-tools" style="--i:1">
-              <h3>Tools</h3>
-              <p>You can usually tell from how people behave around the file.</p>
-              <p class="sticky-fix">Fix: move to a tool that fits</p>
-              {{ with $ep21 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch</a>{{ end }}
-            </div>
-            <div class="sticky sticky-tech" style="--i:2">
-              <h3>Tech</h3>
-              <p>A web form sticks a space on the end that you can't see, and then all your lookups fail.</p>
-              <p class="sticky-fix">Fix: clean it up at the web form</p>
-              {{ with $ep20 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch</a>{{ end }}
-            </div>
-          </div>
-          {{ with $ep02 }}<a class="stamp" href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Wrong fix: a 500k data warehouse</a>{{ end }}
+          {{ $a := "The house from further back. Dashed outlines show where add-ons used to lean on it. The walls are straight, and arrows carry the load from the roof down to the ground." }}
+          {{ partial "home/reno-scene.html" (dict "s" 11 "live" false "label" $a) }}
+          <figcaption class="scene-note">Illustrative. <span>The add-ons leaning on the walls have gone, leaving dashed outlines. The walls stand straight and the load runs down to the ground.</span></figcaption>
         </figure>
       </article>
 
       <article class="story-panel" data-step="4">
         <div class="story-body">
-          <p class="story-kicker">With the people doing the work</p>
-          <h2>Fixing what hurts now, one step at a time</h2>
-          <p>Then we work out what to fix first. I look for something that helps now and still moves us towards the best version, because otherwise we end up paying for the same thing again later. Each step has to be something people can actually use, since that's usually how you find out what the next problem is.</p>
-          <p>This is how that went on a RAG system we built over social care documents. One of the items is still red, and I leave it in when I show this in talks because that's how far we've got.</p>
-          {{ with $talkRag }}<p class="story-link"><a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a></p>{{ end }}
+          <h2>Timestamps don't know it's Friday.</h2>
+          <p>Plot raw attendance by date and it looks flat, and that's how perfectly good data gets written off as not ready for AI. Counts don't know that three is the threshold, but the people running the sessions do. Put that in and the step shows up!</p>
+          {{ with $ep13 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
         </div>
         <figure class="scene">
-          <ol class="stairs">
-            <li style="--i:0"><strong>v1</strong><span>It worked, but then: "Where did this info come from??"</span></li>
-            <li style="--i:1"><strong>v2</strong><span>That was better, but we had 32 government docs, 3 charity docs, and "Need homogenous voice"</span></li>
-            <li style="--i:2"><strong>v3</strong><span>Sources, voice and recency &#10003;<br><em>Chunks still don't have document context &#10007;</em></span></li>
-            <li class="stairs-goal" style="--i:3"><strong>Best case</strong><span>What we're aiming for</span></li>
-          </ol>
+          {{ $a := "Attendance dots sorted by sessions attended, lifting into a step at three sessions, with a staircase built along the step." }}
+          {{ partial "home/reno-scene.html" (dict "s" 14 "live" false "label" $a) }}
+          <figcaption class="scene-note">Illustrative data. <span>Flat by date. Sorted by sessions attended, everyone from the third session lifts into a step, and the stairs carry on from it.</span></figcaption>
         </figure>
       </article>
 
-      <article class="story-panel story-panel-split" data-step="5">
+      <article class="story-panel" data-step="5">
         <div class="story-body">
-          <p class="story-kicker">Once something works</p>
-          <h2>There are two kinds of work</h2>
-          <p>Some of it is cost centre stuff, where the job is to stop the bleeding. Then there's the fun side, when something finally works and you get to see how far you can take it.</p>
+          <h2>Someone's still doing this by hand.</h2>
+          <p>It usually works, that's the annoying part, right up until the one person who knows the steps goes on holiday. I like each job on a schedule with a green or red light, and a bad run should stop where it is. Back in 2016 I built a page that did this for my R scripts and called it the CommandCenter2000!!! Yes, it's Y2K compliant!</p>
+          {{ with $commandCenter }}<p class="story-link"><a href="{{ .RelPermalink }}">Read: {{ .Title }}</a> or <a href="https://github.com/DataStrategist/CommandCenter" target="_blank" rel="noopener">the code</a></p>{{ end }}
         </div>
         <figure class="scene">
-          <div class="tear">
-            <div class="tear-half tear-cost">
-              <p class="sheet-bar">helpline_FINAL_v3_USE THIS ONE.xlsx</p>
-              <ul><li>Hours spent reconciling numbers people don't believe</li><li>Only one person knows how it works</li></ul>
-            </div>
-            <div class="tear-half tear-value">
-              <p class="sheet-bar">&nbsp;</p>
-              <ul><li>Decisions actually change because of it</li><li>Maps, graphs and tools</li><li>Other people start asking for your data</li></ul>
-            </div>
-          </div>
+          {{ $a := "Three scheduled pipes run through the cellar into a panel called CommandCenter2000. Two have green lights. The middle one has a red light and has stopped at a closed valve." }}
+          {{ partial "home/reno-scene.html" (dict "s" 17 "live" false "label" $a) }}
+          <figcaption class="scene-note">Illustrative. <span>The buckets passed along by hand are now scheduled pipes, and the run that failed has stopped at its valve.</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="story-panel" data-step="6">
+        <div class="story-body">
+          <h2>The AI only sees what it needs.</h2>
+          <p>Most AI setups get full access to email and files on day one, with nothing checking what happens with any of it. I'd rather start it the way you'd start a new employee, with minimal permissions and a written record of what actually happened. Each door opens once the log has earned it, which is slow, and I'm fine with that.</p>
+          {{ with $ep27 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
+        </div>
+        <figure class="scene">
+          {{ $a := "The finished house. Upstairs a robot with no keys stands by an open logbook, and three doors marked read, draft and send have unlocked as entries built up." }}
+          {{ partial "home/reno-scene.html" (dict "s" 21 "live" false "label" $a) }}
+          <figcaption class="scene-note">Illustrative. <span>Upstairs, the robot has lost its keys, the logbook is open and each door unlocked as the entries built up.</span></figcaption>
         </figure>
       </article>
     </div>
     <div class="story-steps" aria-hidden="true">
-      <div data-step="0"></div><div data-step="1"></div><div data-step="2"></div><div data-step="3"></div><div data-step="4"></div><div data-step="5"></div>
+      {{ range $i, $panel := slice 0 0 0 1 1 1 2 2 2 3 3 3 4 4 4 5 5 5 6 6 6 6 }}<div data-step="{{ $panel }}" data-s="{{ $i }}"></div>{{ end }}
     </div>
   </section>
 
@@ -220,7 +163,7 @@
   <section class="home-map" aria-labelledby="map-heading">
     <div class="home-section-head">
       <p class="story-kicker">Countries</p>
-      <h2 id="map-heading">I've seen this spreadsheet in a lot of countries</h2>
+      <h2 id="map-heading">I've had this phone call in a lot of countries</h2>
       <p>Some of these I just lived in. In the others I was out in the field, building the technical side or leading the work. Pick a type of work, or hover over or tap a country.</p>
     </div>
     <div class="map-filters" role="group" aria-label="Filter by type of work"></div>
@@ -248,7 +191,7 @@
   </section>
 
   <section class="value-cards">
-    <h2 class="home-close">If you've got one of these spreadsheets, I'd love to hear about it</h2>
+    <h2 class="home-close">If you've got a pile of data that won't stand up, I'd love to hear about it</h2>
     <div class="card-grid">
       <a href="{{ "talks/" | relURL }}" class="value-card">
         <h3>Speaking</h3>

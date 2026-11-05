@@ -4,15 +4,18 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   /* --- Scroll story ---
-     Wide screens pin the panels and step through them on scroll. Everything else
-     keeps the stacked layout, which needs no script. */
+     Wide screens pin the panels over one shared scene and step through on scroll.
+     Everything else keeps the stacked layout, which needs no script. The scene's
+     CSS reads a class for every state reached so far: r0 r1 r2 ... */
   function initStory(story) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const frame = story.querySelector('.story-frame');
     const panels = [...frame.querySelectorAll('.story-panel')];
+    const house = frame.querySelector('.story-stage svg');
     const wide = window.matchMedia('(min-width: 800px) and (min-height: 600px)');
     let step = 0;
+    let state = 0;
 
     function setLinks(panel, on) {
       panel.querySelectorAll('a').forEach((a) => { a.tabIndex = on ? 0 : -1; });
@@ -25,6 +28,8 @@
         panel.classList.toggle('is-active', active);
         setLinks(panel, active);
       });
+      const reached = Array.from({ length: state + 1 }, (_, i) => `r${i}`);
+      house.setAttribute('class', `reno ${reached.join(' ')}`);
     }
 
     function applyMode() {
@@ -40,6 +45,7 @@
       entries.forEach((entry) => {
         if (entry.isIntersecting && wide.matches) {
           step = Number(entry.target.dataset.step);
+          state = Number(entry.target.dataset.s);
           render();
         }
       });
