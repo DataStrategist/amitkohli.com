@@ -36,7 +36,7 @@
       {{ if not (or (hasPrefix $src "img/") (hasPrefix $src "/")) }}{{ $src = printf "img/logos/%s" $src }}{{ end }}
       <li>
         {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ end }}
-        <img src="{{ $src | relURL }}" alt="{{ .name }}" loading="lazy" height="40">
+        <img src="{{ $src | relURL }}" alt="{{ .name }}" loading="lazy" width="{{ .width | default 140 }}" height="{{ .height | default 40 }}" style="width:{{ .width | default 140 }}px;height:{{ .height | default 40 }}px">
         {{ if .url }}</a>{{ end }}
       </li>
       {{ end }}
@@ -75,9 +75,9 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">1</p>
-            <h2 id="ch1">Keep asking why until it stops being anyone's fault</h2>
+            <h2 id="ch1">Bad numbers usually come from processes nobody owns</h2>
             <p class="chapter-value"><b>No-blame culture.</b> People don't make mistakes. Problems are most often down to unrealistic processes and governance.</p>
-            <p>When someone asks me for a new dashboard they're usually right that something's wrong. I ask why a few times, gently, and it tends to end at a number that three teams use and none of them looks after. People are much more honest about that kind of thing when they can see they won't get in trouble for it.</p>
+            <p>When someone asks me for a new dashboard they're usually right that something's wrong. I ask why a few times, gently, and it often ends at a number several teams use and nobody owns. People are much more honest about that kind of thing when they can see they won't get in trouble for it.</p>
             <p class="chapter-links">
               {{ with $ep30 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
               {{ with $ep32 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
@@ -85,7 +85,7 @@
           </div>
           <figure class="scene">
             {{ partial "home/scene-whys.html" (dict "label" "A request for a new dashboard, with three rounds of why dug below it. The reports don't match, because each team keeps its own version, because the number has no owner. The fix is one owner and one agreed rule.") }}
-            <figcaption class="scene-note">Illustrative. Three rounds of why, from a request for a dashboard down to a number that has no owner.</figcaption>
+            <figcaption class="scene-note">Three rounds of why, from a request for a dashboard down to a number that has no owner.</figcaption>
           </figure>
         </article>
       </div>
@@ -98,9 +98,9 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">2</p>
-            <h2 id="ch2">Find out where you actually are before fixing anything</h2>
-            <p class="chapter-value"><b>No judgement.</b> Every organisation sits somewhere on this, and the goal is balance.</p>
-            <p>I want to know which of these pillars is carrying most of the weight. A lot of good organisations still run on paper and goodwill, and I've also seen great software bought that only two people know how to use. Both are fine places to start from. What I'm aiming for is getting the pillars roughly even, because that's what lets the roof get bigger.</p>
+            <h2 id="ch2">People, process and tools have to grow together</h2>
+            <p class="chapter-value"><b>No judgement.</b> Every organisation is lopsided somewhere, and the goal is balance.</p>
+            <p>I want to know which of these pillars is carrying most of the weight. A lot of good organisations still run on paper and goodwill, and others buy great software that hardly anyone knows how to use. Both are fine places to start from. I aim to get the pillars roughly even, because that's when the roof can grow.</p>
             <p class="chapter-links">
               {{ with $talkLeap }}<a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a>{{ end }}
               {{ with $talkRaw }}<a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a>{{ end }}
@@ -122,7 +122,7 @@
                 {{ end }}
               </div>
             </div>
-            <figcaption class="scene-note">Redrawn from my 2018 talks. The roof is what the organisation gets out of its data, and it only gets deep when the pillars are even.</figcaption>
+            <figcaption class="scene-note">Redrawn from my 2018 talks. The roof is what the organisation gets out of its data.</figcaption>
           </figure>
         </article>
       </div>
@@ -135,16 +135,16 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">3</p>
-            <h2 id="ch3">Get curious when the plan fails</h2>
+            <h2 id="ch3">A failed plan is useful if you kept the raw data</h2>
             <p class="chapter-value"><b>Fail fast.</b> Getting accurate user requirements is much trickier than people think. Quick iteration helps debug that.</p>
-            <p>Most plans test one idea, and if it doesn't work that's the end of it. When the raw data is kept somewhere you can get back to, a fail turns into a question and you can go and look. Something interesting usually falls out, like the people who came three or more times doing much better than the average let on.</p>
+            <p>A plan usually tests one idea, and if the idea fails the plan stops there. When the raw data is kept somewhere you can get back to, a fail turns into a question and you can go and look. In the example here, people who came three or more times did much better than the average.</p>
             <p class="chapter-links">
               {{ with $ep13 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
             </p>
           </div>
           <figure class="scene">
             {{ partial "home/scene-loop.html" (dict "label" "The same plan and the same fail, followed two ways. Without a data system the story ends with a request for another try being declined. With one, the fail leads to the actual data and some analysis, where the people who came three or more times turn out to be above target, and round again to wins and learning.") }}
-            <figcaption class="scene-note">Illustrative data. Same plan, same fail. With the raw data kept, colouring the people who came three or more times shows where the programme did work.</figcaption>
+            <figcaption class="scene-note">The plan and the fail are the same in both rows. With the raw data kept, colouring the people who came three or more times shows where the programme did work.</figcaption>
           </figure>
         </article>
       </div>
@@ -157,16 +157,16 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">4</p>
-            <h2 id="ch4">Make the things you have to do run by themselves</h2>
+            <h2 id="ch4">The must-do work should run itself, and fail safely</h2>
             <p class="chapter-value"><b>Start where you are.</b> Resist the urge to build the perfect system. Build the minimum viable product.</p>
-            <p>Data work has two sides and I move between them all the time. One is the stuff an organisation has to get right, like the statutory returns and the board report, and it's a cost centre in the sense that doing it well mostly means nothing goes wrong. Because people were honest back in step one about where the numbers come from, each check can test a rule somebody actually agreed, and a bad run stops at the valve before it reaches anyone.</p>
+            <p>Data work has two sides and I move between them all the time. One is the stuff an organisation has to get right, like the statutory returns and the board report, and it's a cost centre in the sense that doing it well mostly means nothing goes wrong. Because the owners agreed their counting rules early on, each check tests a rule somebody actually signed off, and a bad run stops at the valve before it reaches anyone.</p>
             <p class="chapter-links">
-              {{ with $ep02 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: how a quick Excel turns into a data project that fails</a>{{ end }}
+              {{ with $ep02 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
             </p>
           </div>
           <figure class="scene">
             {{ partial "home/scene-pipes.html" (dict "label" "Three scheduled pipelines run from case records, finance and the helpline to a board report, a statutory return and a team dashboard. A bad run on the finance pipeline stops at its check, which tests the rule the owner agreed, and the statutory return keeps yesterday's good version.") }}
-            <figcaption class="scene-note">Illustrative. A bad run on the middle pipeline stops at its check, and the return it feeds keeps the last good version.</figcaption>
+            <figcaption class="scene-note">A bad run on the middle pipeline stops at its check, and the return it feeds keeps the last good version.</figcaption>
           </figure>
         </article>
       </div>
@@ -183,7 +183,7 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">5</p>
-            <h2 id="ch5">Then the fun part, putting datasets together</h2>
+            <h2 id="ch5">Joining finance and monitoring data shows who's on track</h2>
             <p class="chapter-value"><b>Pit of success.</b> We're trying to make success the only possible outcome.</p>
             <p>The other side is where the value is, and it's my favourite bit. Finance knows what's been spent and the monitoring team knows what's been achieved, and once you join them on project and date you can see who's on track for the year. After that I like to lay the same table out so each person can find their own bit of it, whether that's one project or the whole lot.</p>
             <p class="chapter-links">
@@ -198,7 +198,7 @@
             <div class="scene-static">
               {{ partial "home/scene-views.html" (dict "live" false "label" "The same ten-project table three ways: by row for each project, by column for each topic, and as one block for an executive overview.") }}
             </div>
-            <figcaption class="scene-note">Illustrative data. One project traced through the year, then the same ten-project table read by row, by column and as a whole.</figcaption>
+            <figcaption class="scene-note">One project traced through the year, then the same ten-project table read by row, by column and as a whole.</figcaption>
           </figure>
         </article>
       </div>
@@ -215,7 +215,7 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">6</p>
-            <h2 id="ch6">Give AI a scaffold before you give it the keys</h2>
+            <h2 id="ch6">AI gets more access only as its record builds up</h2>
             <p class="chapter-value">I believe in AI, but I believe in controlling it.</p>
             <p>I use AI every day and it's brilliant at a lot of things. I set it up the way you'd start a new employee, with access to very little and a written record of what it actually did. The door opens a bit further each time that record shows it can be trusted, and it takes longer than people would like!</p>
             <p class="chapter-links">
@@ -225,7 +225,7 @@
           </div>
           <figure class="scene">
             {{ partial "home/scene-stack.html" (dict "mode" "ai" "label" "A stack with pipelines at the bottom, analysis above and AI on top behind a door. As the log of what the AI did grows from empty to six months, its door opens from no access to read, then to read and draft.") }}
-            <figcaption class="scene-note">Illustrative. The AI sits on top of the pipelines and the analysis, and its door opens further as the log of what it did gets longer.</figcaption>
+            <figcaption class="scene-note">The AI sits on top of the pipelines and the analysis, and its door opens further as the log of what it did gets longer.</figcaption>
           </figure>
         </article>
       </div>
@@ -238,9 +238,9 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">7</p>
-            <h2 id="ch7">Build it so the team doesn't need me</h2>
+            <h2 id="ch7">My job is done when the team runs it without me</h2>
             <p class="chapter-value"><b>Diversity.</b> I strongly believe in the value of diverse teams, and in treating people equally.</p>
-            <p>The last part of the job is making myself unnecessary. Everything gets written down and handed to the people who'll run it, and I'd much rather they changed it than kept it exactly how I left it. A team where people see things differently will spot problems I'd have walked straight past.</p>
+            <p>The last part of the job is handing it over properly. Everything gets written down and handed to the people who'll run it, and I'm glad when they change it after I've gone. A team where people see things differently will spot problems I'd have walked straight past.</p>
             <p class="chapter-links">
               {{ with $ep15 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
               {{ with $ep08 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
@@ -248,7 +248,7 @@
           </div>
           <figure class="scene">
             {{ partial "home/scene-stack.html" (dict "mode" "team" "label" "The finished stack with the team working on it. My figure steps out to the side, the pipelines keep running, and a new chart appears that the team added.") }}
-            <figcaption class="scene-note">Illustrative. I step out, the pipelines keep running, and the team adds something of its own.</figcaption>
+            <figcaption class="scene-note">Once I've stepped out the pipelines still run, and the team has added a chart of its own.</figcaption>
           </figure>
         </article>
       </div>

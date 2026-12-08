@@ -55,9 +55,9 @@ value:
     body: "Being halfway to a target doesn't tell you much unless you know how far through the year you are, so we added a Today line to the bullet chart and put it in an R package."
     page: /blog/2018-03-16-introducing-the-monitoring-and-evaluation-bullet-chart
     source: Blog
-  - chip: "CEFR A1"
+  - chip: "plain English"
     title: "Plain English summaries of official statistics"
-    body: "We used a language model to summarise official data on a social care portal in plain English for disabled people, and using batch mode halved the price."
+    body: "We used a language model to summarise official data on a social care portal in plain English for disabled people, and we ran it through OpenAI's batch mode to keep costs down."
     page: /talks/from-fragmentation-to-transparency-using-ai-to-democratise-social-care-data
     source: Talk
   - img: img/new/knowledge_graph.png

@@ -1,27 +1,45 @@
 - name: Access Social Care
   file: img/logos/access-social-care.png
   url: https://www.accesscharity.org.uk
+  width: 110
+  height: 51
 - name: ACDI/VOCA
   file: img/logos/acdi-voca.png
   url: https://www.acdivoca.org
+  width: 165
+  height: 34
 - name: FAO
   file: img/logos/fao.svg
   url: https://www.fao.org
+  width: 171
+  height: 33
 - name: ITU
   file: img/logos/itu.svg
   url: https://www.itu.int
+  width: 53
+  height: 58
 - name: OHCHR
   file: img/logos/ohchr.svg
   url: https://www.ohchr.org
+  width: 128
+  height: 44
 - name: University of Warwick
   file: img/logos/warwick.svg
   url: https://warwick.ac.uk
+  width: 145
+  height: 39
 - name: Recast
   file: img/logos/recast.svg
   url: https://getrecast.com
+  width: 131
+  height: 43
 - name: Tuono
   file: img/logos/tuono.svg
   url: https://www.tuono.com
+  width: 129
+  height: 44
 - name: Neueda
   file: img/logos/neueda.svg
   url: https://www.neueda.com
+  width: 182
+  height: 31

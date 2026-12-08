@@ -769,9 +769,7 @@ html:has(.home-story) {
 }
 .home-logos img {
   display: block;
-  width: auto;
-  height: 40px;
-  max-width: 150px;
+  max-width: 100%;
   margin: 0;
   object-fit: contain;
   filter: grayscale(1);
