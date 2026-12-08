@@ -1,128 +1,289 @@
-{{/* Custom homepage: hero + ontology viz + value proposition cards */}}
+{{/* Custom homepage: who I am, logos, map, then seven chapters on how I work, then the
+     topics network and next steps. Behaviour lives in assets/js/home.js.
+     Each chapter's scene is rendered in its finished state. On wide screens without reduced
+     motion, home.js pins the chapter and steps the scene through its k classes on scroll. */}}
+{{ $ep03 := site.GetPage "/series/03-why-you-cant-answer-next-years-questions-disaggregated-data" }}
+{{ $ep02 := site.GetPage "/series/02-how-a-quick-excel-becomes-a-500k-data-project-that-fails" }}
+{{ $ep05 := site.GetPage "/series/05-knowledge-graphs-101-mapping-52-weeks-of-data-concepts" }}
+{{ $ep08 := site.GetPage "/series/08-write-it-down" }}
+{{ $ep13 := site.GetPage "/series/13-raw-data-has-no-common-sense" }}
+{{ $ep15 := site.GetPage "/series/15-generalising-a-solution-is-where-product-design-begins" }}
+{{ $ep18 := site.GetPage "/series/18-your-ai-problems-are-not-staff-problems" }}
+{{ $ep27 := site.GetPage "/series/27-scaffolding-for-ai" }}
+{{ $ep30 := site.GetPage "/series/30-one-row-per-what" }}
+{{ $ep32 := site.GetPage "/series/32-untrustworthy-is-not-a-diagnosis" }}
+{{ $talkLeap := site.GetPage "/talks/leap-and-how-to-bring-data-to-life-in-your-organisation" }}
+{{ $talkRaw := site.GetPage "/talks/from-raw-data-to-real-insights" }}
+{{ $sides := site.Data.home_sides }}
+{{ $costCards := slice (index $sides.cost 0) (index $sides.cost 1) (index $sides.cost 4) (index $sides.cost 5) }}
+{{ $valueCards := slice (index $sides.value 0) (index $sides.value 1) (index $sides.value 2) (index $sides.value 5) }}
 
-<div class="homepage-hero">
-  <div class="hero-content">
-    <h1 class="hero-title">{{ .Site.Params.displayName | default .Site.Title }}</h1>
-    <p class="hero-tagline">{{ .Site.Params.description }}</p>
-    <p class="hero-positioning">Building systems | AI | data strategies that make messy data actually work.</p>
+<div class="home-story">
+
+  <header class="home-hero">
+    <img class="home-hero-photo" src="{{ "img/about.jpg" | relURL }}" alt="Amit Kohli" width="132" height="132">
+    <h1 class="home-hero-name">{{ .Site.Params.displayName | default .Site.Title }}</h1>
+    <p class="home-hero-lede">I'm a data leader who still does the technical work as well as the strategy, and I've spent my whole career trying to make the world a bit better with data.</p>
+  </header>
+
+  {{ with site.Data.logos }}
+  {{ $all := . }}
+  <section class="home-logos" aria-label="Organisations I've worked for and places I've spoken">
+    {{ range $g := slice (dict "key" "work" "label" "Worked for") (dict "key" "talk" "label" "Spoken at") }}
+    {{ $items := slice }}
+    {{ range $all }}{{ if eq (.group | default "work") $g.key }}{{ $items = $items | append . }}{{ end }}{{ end }}
+    {{ with $items }}
+    <p class="logos-label">{{ $g.label }}</p>
+    <ul>
+      {{ range . }}
+      {{ $src := .file }}
+      {{ if not (or (hasPrefix $src "img/") (hasPrefix $src "/")) }}{{ $src = printf "img/logos/%s" $src }}{{ end }}
+      <li>
+        {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ end }}
+        <img src="{{ $src | relURL }}" alt="{{ .name }}" loading="lazy" width="{{ .width | default 140 }}" height="{{ .height | default 40 }}" style="width:{{ .width | default 140 }}px;height:{{ .height | default 40 }}px">
+        {{ if .url }}</a>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+    {{ end }}
+  </section>
+  {{ end }}
+
+  <section class="home-map" aria-labelledby="map-heading">
+    <div class="home-section-head">
+      <h2 id="map-heading">Who I've worked for, and where</h2>
+      <p>Some of these I lived in, and in the others I was in the field, doing the technical side or leading the work. Hover over or tap a country, or pick a type of work.</p>
+    </div>
+    <div class="map-filters" role="group" aria-label="Filter by type of work"></div>
+    <div class="map-stage">
+      <div id="world-map"></div>
+      <div class="map-card" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="home-turn" aria-label="How I work">
+    <p>This is roughly how I work in a new&nbsp;place</p>
+  </section>
+
+  <div class="story">
+
+    {{/* 1 */}}
+    <section class="chapter" data-steps="4" aria-labelledby="ch1">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">1</p>
+            <h2 id="ch1">First I learn how the place runs</h2>
+            <p class="chapter-value"><b>No-blame culture.</b> People don't make mistakes. Problems are most often down to unrealistic processes and governance.</p>
+            <p>I spend a lot of my first weeks just watching. I sit with each team, follow a number from the case record all the way to the board pack, and find out who does what and why. The thing I was asked to fix is usually real, but the cause is normally further down, often a number that several teams rely on but no one is responsible for keeping right. People tell me far more about how things really work when they can see nobody's going to get in trouble for it.</p>
+            <p class="chapter-links">
+              {{ with $ep30 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+              {{ with $ep32 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-whys.html" (dict "label" "A request for a new dashboard, with what I find under it over time. On day one, the reports don't match. By week two, each team keeps its own version. By month two, the number turns out to have no owner. The fix is one owner and one agreed rule.") }}
+            <figcaption class="scene-note">A request for a new dashboard: what I know on day one, in week two and by month two.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 3 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
+    {{/* 2 */}}
+    <section class="chapter" data-steps="4" aria-labelledby="ch2">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">2</p>
+            <h2 id="ch2">People, process and tools have to grow together</h2>
+            <p class="chapter-value"><b>No judgement.</b> Every organisation is lopsided somewhere, and the goal is balance.</p>
+            <p>I want to know which of these pillars is carrying most of the weight. Any of these shapes is a fine place to start. I aim to get the pillars roughly even, because that's when the roof, which is what the organisation gets out of its data, can grow.</p>
+            <p class="chapter-links">
+              {{ with $talkLeap }}<a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a>{{ end }}
+              {{ with $talkRaw }}<a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            <div class="scene-live">
+              {{ partial "home/scene-leap.html" (dict "state" 3 "live" true "label" "A building with value as the roof, people, process and tools as the pillars, and theory as the base. It changes shape four times. When one pillar is thin it shows in orange, and the roof is only deep when all three pillars are even.") }}
+            </div>
+            <div class="scene-static">
+              <p class="leap-key">Pillars, left to right: people, process, tools. Roof: value. Base: theory. Orange means a thin pillar.</p>
+              <div class="leap-grid">
+                {{ range $i, $sh := site.Data.home_leap.shapes }}
+                <div>
+                  {{ partial "home/scene-leap.html" (dict "state" $i "live" false "label" $sh.name) }}
+                  <p>{{ $sh.name }}<span>{{ $sh.problem }}</span></p>
+                </div>
+                {{ end }}
+              </div>
+            </div>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 3 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
+    {{/* 3 */}}
+    <section class="chapter" data-steps="4" aria-labelledby="ch3">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">3</p>
+            <h2 id="ch3">A failed agreement is useful if you kept the raw data</h2>
+            <p class="chapter-value"><b>Fail fast.</b> Getting accurate user requirements is much trickier than people think. Quick iteration helps debug that.</p>
+            <p>An agreement with a funder usually tests one idea, and if the idea fails the agreement stops there. When the raw data is kept somewhere you can get back to, you can go and look at who it did work for. In the example here, the programme didn't work overall, but it worked well for women over 40.</p>
+            <p class="chapter-links">
+              {{ with $ep13 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-loop.html" (dict "label" "The same agreement and the same fail, followed two ways. Without a data system the story ends with a request for another try being declined. With one, the fail leads to the actual data and some analysis, where women over 40 turn out to have done much better than everyone else, and round again to wins and learning.") }}
+            <figcaption class="scene-note">The agreement and the fail are the same in both rows. With the raw data kept, colouring in women over 40 shows where the programme did work.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 3 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
+    {{/* 4 */}}
+    <section class="chapter" data-steps="3" aria-labelledby="ch4">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">4<span class="side-tag side-have">The have-to side</span></p>
+            <h2 id="ch4">The have-to work should run itself, and fail safely</h2>
+            <p class="chapter-value"><b>Start where you are.</b> Resist the urge to build the perfect system. Build the minimum viable product.</p>
+            <p>Data work has two sides, the have-to and the get-to, and I move between them all the time. The have-to side is the stuff an organisation must get right, like the statutory returns and the board report, and it's a cost centre in the sense that doing it well mostly means nothing goes wrong. Because the owners agreed their counting rules early on, each check tests a rule somebody actually signed off, and a bad run stops at the valve before it reaches anyone.</p>
+            <p class="chapter-links">
+              {{ with $ep02 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-pipes.html" (dict "label" "Three scheduled pipelines run from case records, finance and the helpline to a board report, a statutory return and a team dashboard. A bad run on the finance pipeline stops at its check, which tests the rule the owner agreed, and the statutory return keeps yesterday's good version.") }}
+            <figcaption class="scene-note">A bad run on the middle pipeline stops at its check, and the return it feeds keeps the last good version.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 2 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+    <aside class="chapter-extras extras-cost" aria-label="Examples of the things an organisation has to do">
+      <p class="extras-head">Have-to problems I've made videos and talks about</p>
+      {{ partial "home/side-list.html" $costCards }}
+    </aside>
+
+    {{/* 5 */}}
+    <section class="chapter" data-steps="8" aria-labelledby="ch5">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">5<span class="side-tag side-get">The get-to side</span></p>
+            <h2 id="ch5">De-siloing data creates powerful insight</h2>
+            <p class="chapter-value"><b>Pit of success.</b> We're trying to make success the only possible outcome.</p>
+            <p>The get-to side is where the value is, and it's my favourite bit. Finance data and programme data usually sit in different places, looked after by different teams. Each one is useful alone, but join them on project and date and you can see something neither team could see before, like which projects are spending well and delivering, and which ones aren't. Then I lay the joined table out so each person can find their own bit of it, whether that's one project, one topic or the whole lot.</p>
+            <p class="chapter-links">
+              {{ with $ep03 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene scene-two">
+            {{ partial "home/scene-join.html" (dict "label" "Finance data and monitoring data, joined on project and date, make a chart of indicator achievement against budget spent. Dashed lines at 70 percent split it into four quadrants: underspent and underperforming, underspent and overperforming, overspent and overperforming, overspent and underperforming. One project, hit by Ebola, stays stuck at the bottom left. Another shoots up to overperforming while barely spending, which looks like a data quality issue. A third climbs steadily into underspent and overperforming.") }}
+            <div class="scene-live">
+              {{ partial "home/scene-views.html" (dict "live" true "label" "A table of ten projects by data upload, indicators current and percent of target reached, highlighted by row for project managers, by column for topic leads, then as one block for an executive, where the two projects with late uploads are also the furthest behind.") }}
+            </div>
+            <div class="scene-static">
+              {{ partial "home/scene-views.html" (dict "live" false "label" "The same ten-project table three ways: by row for each project, by column for each topic, and as one block for an executive overview.") }}
+            </div>
+            <figcaption class="scene-note">Three projects traced through the year, then the same ten-project table read by row, by column and as a whole.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 7 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+    <aside class="chapter-extras extras-value" aria-label="Examples of putting data together">
+      <p class="extras-head">Get-to projects I've enjoyed most</p>
+      {{ partial "home/side-list.html" $valueCards }}
+      <p class="extras-head extras-head-next">And some I did just for fun</p>
+      {{ partial "home/side-list.html" $sides.fun }}
+    </aside>
+
+    {{/* 6 */}}
+    <section class="chapter" data-steps="3" aria-labelledby="ch6">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">6</p>
+            <h2 id="ch6">I treat AI like a new starter on probation</h2>
+            <p class="chapter-value">I believe in AI, but I believe in controlling it.</p>
+            <p>I use AI every day and it's brilliant at a lot of things. But it only knows what you tell it, so most of my effort goes into the scaffold around it: clean, well-described data it can draw on, and clear rules about what it may touch. It starts with access to very little, and everything it does gets written down. Each time that record shows it did the job properly, I open the door a bit further, and it takes longer than people would like!</p>
+            <p class="chapter-links">
+              {{ with $ep27 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+              {{ with $ep18 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-stack.html" (dict "mode" "ai" "label" "A stack with pipelines at the bottom, analysis above and AI on top behind a door. As the log of what the AI did grows from empty to six months, its door opens from no access to read, then to read and draft.") }}
+            <figcaption class="scene-note">The AI sits on top of the pipelines and the analysis, and its door opens further as the log of what it did gets longer.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 2 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
+    {{/* 7 */}}
+    <section class="chapter" data-steps="3" aria-labelledby="ch7">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">7</p>
+            <h2 id="ch7">The team ends up running it, and I stay involved</h2>
+            <p class="chapter-value"><b>Diversity.</b> I strongly believe in the value of diverse teams, and in treating people equally.</p>
+            <p>At the start I lead and the team learns alongside me. Over time we swap places. Once everything's written down the team takes the lead, and I'm still around for the hard questions. I'm glad when they change things I built. A team where people see things differently will spot problems I'd have walked straight past.</p>
+            <p class="chapter-links">
+              {{ with $ep15 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+              {{ with $ep08 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-stack.html" (dict "mode" "team" "label" "The finished stack with the team working on it. At first I stand at the front and the team stands beside me. Then we swap places, so the team leads and I stay close by, the pipelines keep running, and a new chart appears that the team added.") }}
+            <figcaption class="scene-note">The pipelines keep running, and the team adds a chart of its own.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 2 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
   </div>
+
+  <section class="home-network" aria-labelledby="network-heading">
+    <div class="home-section-head">
+      <h2 id="network-heading">Thinking like this has taken me into a very varied career</h2>
+      <p>This is a map of the technologies, domains and approaches I've worked with, 200+ concepts across 296 projects. Hover over something for details, click on it, or drag it around.</p>
+    </div>
+    <div id="ontology-network" data-src="{{ "data/ontology.json" | relURL }}" data-lib="{{ "js/vis-network.min.js" | relURL }}"></div>
+    {{ with $ep05 }}<p class="home-network-note">I also mapped the concepts behind my video series the same way: <a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">{{ .Title }}</a>.</p>{{ end }}
+  </section>
+
+  <section class="value-cards">
+    <h2 class="home-close">If your data's in a mess, I'd love to hear about it</h2>
+    <div class="card-grid">
+      <a href="{{ "talks/" | relURL }}" class="value-card">
+        <h3>Speaking</h3>
+        <p>Conference talks on RAG, knowledge graphs, data strategy and AI governance in social care.</p>
+      </a>
+      <a href="{{ "blog/" | relURL }}" class="value-card">
+        <h3>Writing</h3>
+        <p>Blog posts about data stuff I've tried, like network analysis and AI.</p>
+      </a>
+      <a href="{{ "contact/" | relURL }}" class="value-card">
+        <h3>Get in touch</h3>
+        <p>I'm available for speaking and advisory work, so drop me an email.</p>
+      </a>
+    </div>
+  </section>
+
 </div>
 
-{{/* Ontology visualization */}}
-<section class="ontology-section">
-  <h2>What I Work With</h2>
-  <p class="ontology-intro">An interactive map of technologies, domains, and approaches across 200+ concepts and 296 projects. Hover for details, click to explore.</p>
-  <div id="ontology-network"></div>
-</section>
-
-{{/* Value proposition cards */}}
-<section class="value-cards">
-  <div class="card-grid">
-
-    <a href="{{ "talks/" | relURL }}" class="value-card">
-      <div class="value-card-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="40" height="40">
-          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-        </svg>
-      </div>
-      <h3>Speaking</h3>
-      <p>Conference talks on RAG, knowledge graphs, data strategy, and AI governance in social care.</p>
-    </a>
-
-    <a href="{{ "series/" | relURL }}" class="value-card">
-      <div class="value-card-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="40" height="40">
-          <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-        </svg>
-      </div>
-      <h3>Video Series</h3>
-      <p>"Data in the Real World": short videos on the messy reality of data, from Excel woes to ontology design.</p>
-    </a>
-
-    <a href="{{ "contact/" | relURL }}" class="value-card">
-      <div class="value-card-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="40" height="40">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
-        </svg>
-      </div>
-      <h3>Get in Touch</h3>
-      <p>Available for speaking and advisory work. Drop me an email.</p>
-    </a>
-
-  </div>
-</section>
-
-{{/* vis-network JS */}}
-<script src="{{ "js/vis-network.min.js" | relURL }}"></script>
-<script>
-(function() {
-  fetch('{{ "data/ontology.json" | relURL }}')
-    .then(r => r.json())
-    .then(data => {
-      const container = document.getElementById('ontology-network');
-      if (!container) return;
-
-      const nodes = new vis.DataSet(data.nodes);
-      const edges = new vis.DataSet(data.edges);
-
-      const options = {
-        nodes: {
-          borderWidth: 1,
-          borderWidthSelected: 3,
-          font: { face: 'system-ui, -apple-system, sans-serif' }
-        },
-        edges: {
-          smooth: { type: 'continuous' },
-          color: { inherit: 'both', opacity: 0.4 },
-          width: 1
-        },
-        physics: {
-          enabled: true,
-          solver: 'repulsion',
-          repulsion: {
-            nodeDistance: 160,
-            centralGravity: 0.15,
-            springLength: 140,
-            springConstant: 0.04
-          },
-          stabilization: { iterations: 200, updateInterval: 25 }
-        },
-        interaction: {
-          hover: true,
-          tooltipDelay: 100,
-          zoomView: true,
-          dragView: true
-        },
-        layout: { improvedLayout: true }
-      };
-
-      const network = new vis.Network(container, { nodes, edges }, options);
-
-      // Click to highlight connected nodes
-      network.on('click', function(params) {
-        if (params.nodes.length > 0) {
-          const nodeId = params.nodes[0];
-          const connected = network.getConnectedNodes(nodeId);
-          const allNodes = nodes.get();
-          allNodes.forEach(n => {
-            if (n.id === nodeId || connected.includes(n.id)) {
-              nodes.update({ id: n.id, opacity: 1.0 });
-            } else {
-              nodes.update({ id: n.id, opacity: 0.15 });
-            }
-          });
-        } else {
-          // Reset
-          nodes.get().forEach(n => {
-            nodes.update({ id: n.id, opacity: 1.0 });
-          });
-        }
-      });
-    })
-    .catch(err => {
-      console.warn('Ontology data not loaded:', err);
-      const el = document.getElementById('ontology-network');
-      if (el) el.style.display = 'none';
-    });
-})();
-</script>
+{{ $homeJs := resources.Get "js/home.js" | fingerprint }}
+<script src="{{ $homeJs.RelPermalink }}" defer data-map="{{ "data/world-map.json" | relURL }}"></script>

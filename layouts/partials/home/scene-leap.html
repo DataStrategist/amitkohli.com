@@ -1,0 +1,31 @@
+{{/* Section 2: the LEAP temple. Value is the roof, people, process and tools are the pillars,
+     theory is the base. Four shapes, k0 to k3; each later class wins in the CSS.
+     Args: state (int, the last k class to render), live (bool), label. */}}
+{{- $state := .state -}}
+{{- $shapes := site.Data.home_leap.shapes -}}
+{{- $bases := slice "Programme theory" "IT and data theory" "Theory?" "Programme theory and data theory" -}}
+<svg class="sv leap{{ if not .live }} leap-mini{{ end }}{{ range seq 0 $state }} k{{ . }}{{ end }}"{{ if .live }} data-base="sv leap" data-k{{ end }} viewBox="{{ if .live }}0 0 520 350{{ else }}0 72 520 274{{ end }}" role="img" aria-label="{{ .label }}">
+  {{- if .live }}
+  {{- range $i, $sh := $shapes }}
+  <text class="t t-serif t-title nm n{{ $i }}" x="260" y="34" text-anchor="middle">{{ $sh.name }}</text>
+  <text class="t t-s t-m nm n{{ $i }}" x="260" y="60" text-anchor="middle">{{ $sh.problem }}</text>
+  {{- end }}
+  {{- end }}
+
+  <g class="roof">
+    <rect class="roof-body" x="50" y="80" width="420" height="70"/>
+  </g>
+  <text class="t t-cap roof-text" x="260" y="0" text-anchor="middle">VALUE</text>
+
+  <rect class="pil pil-p" x="-0.5" y="150" width="1" height="150"/>
+  <rect class="pil pil-r" x="-0.5" y="150" width="1" height="150"/>
+  <rect class="pil pil-t" x="-0.5" y="150" width="1" height="150"/>
+  <text class="t t-cap pl pl-p" x="0" y="0" text-anchor="middle" dominant-baseline="central">PEOPLE</text>
+  <text class="t t-cap pl pl-r" x="0" y="0" text-anchor="middle" dominant-baseline="central">PROCESS</text>
+  <text class="t t-cap pl pl-t" x="0" y="0" text-anchor="middle" dominant-baseline="central">TOOLS</text>
+
+  <rect class="base" x="50" y="300" width="420" height="38"/>
+  {{- range $i, $b := $bases }}
+  <text class="t t-s bt b{{ $i }}" x="260" y="324" text-anchor="middle">{{ $b }}</text>
+  {{- end }}
+</svg>

@@ -1,0 +1,72 @@
+{{/* Section 3: the same agreement and the same fail, then two rows. Without a data system the
+     story ends; with one, the fail turns into a loop through the raw data.
+     Steps: k0 agreement and fail, k1 the row without, k2 the row with, k3 the pattern shows.
+     Dots in the analysis box: blue ones are women over 40. */}}
+{{- $blue := slice (slice 386 371) (slice 416 366) (slice 446 378) (slice 476 369) (slice 506 374) (slice 526 367) -}}
+{{- $grey := slice (slice 380 418) (slice 396 431) (slice 406 412) (slice 426 440) (slice 436 422) (slice 456 433) (slice 466 415) (slice 486 427) (slice 496 438) (slice 516 420) -}}
+<svg class="sv loop k0 k1 k2 k3" data-base="sv loop" data-k viewBox="0 0 560 530" role="img" aria-label="{{ .label }}">
+  <defs>
+    <marker id="loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <g class="trunk">
+    <rect class="cloud" x="10" y="24" width="172" height="86" rx="30"/>
+    <text class="t t-s t-blue" x="96" y="56" text-anchor="middle">I theorise that A</text>
+    <text class="t t-s t-blue" x="96" y="74" text-anchor="middle">leads to B.</text>
+    <text class="t t-s t-blue" x="96" y="92" text-anchor="middle">Let me check.</text>
+    <path class="flow" d="M186 67H206" marker-end="url(#loop-arrow)"/>
+    <rect class="box" x="212" y="34" width="128" height="66" rx="4"/>
+    <text class="t t-b" x="276" y="62" text-anchor="middle">Indicators</text>
+    <text class="t t-xs t-m" x="276" y="81" text-anchor="middle">targets agreed</text>
+    <path class="flow" d="M344 67H366" marker-end="url(#loop-arrow)"/>
+    <path class="fail" d="M420 20L467 67L420 114L373 67Z"/>
+    <text class="t t-b t-on" x="420" y="73" text-anchor="middle">FAIL</text>
+  </g>
+
+  <g class="a1">
+    <path class="flow" d="M420 118V140H22V221H34" marker-end="url(#loop-arrow)"/>
+    <text class="t t-xs t-m t-caps" x="40" y="168">Without a data system</text>
+    <rect class="cloud" x="40" y="182" width="176" height="78" rx="28"/>
+    <text class="t t-s t-blue" x="128" y="216" text-anchor="middle">Oh well, at least</text>
+    <text class="t t-s t-blue" x="128" y="234" text-anchor="middle">I respected my agreement.</text>
+    <path class="flow" d="M220 221H240" marker-end="url(#loop-arrow)"/>
+    <rect class="box" x="246" y="188" width="190" height="66" rx="10"/>
+    <text class="t t-s" x="341" y="216" text-anchor="middle">Can we try again</text>
+    <text class="t t-s" x="341" y="234" text-anchor="middle">with a new agreement?</text>
+    <g class="stamp">
+      <rect x="448" y="202" width="98" height="38" rx="5"/>
+      <text class="t t-b t-cost" x="497" y="227" text-anchor="middle">DECLINED</text>
+    </g>
+  </g>
+
+  <line class="divider a2" x1="40" y1="290" x2="550" y2="290"/>
+
+  <g class="a2">
+    <path class="flow" d="M22 221V378H34" marker-end="url(#loop-arrow)"/>
+    <text class="t t-xs t-m t-caps" x="40" y="318">With one</text>
+    <rect class="cloud" x="40" y="338" width="176" height="80" rx="28"/>
+    <text class="t t-s t-blue" x="128" y="372" text-anchor="middle">Huh, that's interesting.</text>
+    <text class="t t-s t-blue" x="128" y="390" text-anchor="middle">I wonder if...</text>
+    <path class="flow" d="M220 378H238" marker-end="url(#loop-arrow)"/>
+    <path class="db" d="M244 350V406A42 10 0 0 0 328 406V350"/>
+    <ellipse class="db" cx="286" cy="350" rx="42" ry="10"/>
+    <text class="t t-s" x="286" y="382" text-anchor="middle">The actual</text>
+    <text class="t t-s" x="286" y="399" text-anchor="middle">data</text>
+    <path class="flow" d="M332 378H352" marker-end="url(#loop-arrow)"/>
+    <rect class="box" x="358" y="330" width="192" height="128" rx="4"/>
+    <text class="t t-xs t-b" x="370" y="348">Analysis</text>
+    {{- range $grey }}
+    <circle class="dot" cx="{{ index . 0 }}" cy="{{ index . 1 }}" r="4"/>
+    {{- end }}
+    {{- range $blue }}
+    <circle class="dot dot-blue" cx="{{ index . 0 }}" cy="{{ index . 1 }}" r="4"/>
+    {{- end }}
+    <text class="t t-xxs t-blue a3" x="538" y="348" text-anchor="end">women over 40</text>
+    <path class="flow" d="M454 462V478H128V424" marker-end="url(#loop-arrow)"/>
+    <text class="t t-xxs t-m" x="300" y="492" text-anchor="middle">and round again</text>
+  </g>
+
+  <text class="t t-serif t-wins a3" x="300" y="524" text-anchor="middle">WINS + LEARNING!!</text>
+</svg>

@@ -1,0 +1,10 @@
+{{/* Where a homepage link to this page should go: its YouTube video if it has one, otherwise the page. */}}
+{{ $url := .RelPermalink }}
+{{ with .Params.youtube_url }}
+  {{ $url = . }}
+{{ else }}
+  {{ with .Params.recording_url }}
+    {{ if strings.Contains . "youtu" }}{{ $url = . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $url }}

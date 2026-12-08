@@ -1,0 +1,32 @@
+{{/* Section 4: three scheduled pipelines, each with a check. k0 all flowing, k1 a bad run
+     arrives on the middle one, k2 its check shuts and the output keeps the last good run. */}}
+{{- $rows := slice (slice "Case records" "06:00" "Board report") (slice "Finance" "06:15" "Statutory return") (slice "Helpline" "06:30" "Team dashboard") -}}
+<svg class="sv pipes k0 k1 k2" data-base="sv pipes" data-k viewBox="0 36 520 296" role="img" aria-label="{{ .label }}">
+  {{- range $i, $r := $rows }}
+  {{- $y := add 80 (mul $i 105) }}
+  <g class="line{{ if eq $i 1 }} line-bad{{ end }}">
+    <rect class="src" x="8" y="{{ sub $y 24 }}" width="112" height="48" rx="4"/>
+    <text class="t t-s" x="64" y="{{ add $y 5 }}" text-anchor="middle">{{ index $r 0 }}</text>
+    <text class="t t-xxs t-m" x="132" y="{{ sub $y 14 }}">{{ index $r 1 }} every day</text>
+    <path class="pipe-case" d="{{ printf "M120 %dH392" $y }}"/>
+    <path class="pipe-flow up" d="{{ printf "M120 %dH236" $y }}"/>
+    <path class="pipe-flow down" d="{{ printf "M264 %dH392" $y }}"/>
+    {{- if eq $i 1 }}
+    <path class="pipe-bad a1" d="{{ printf "M120 %dH236" $y }}"/>
+    {{- end }}
+    <path class="valve" d="{{ printf "M238 %dV%dL262 %dV%dZ" (sub $y 11) (add $y 11) (sub $y 11) (add $y 11) }}"/>
+    <line class="handle" x1="250" y1="{{ $y }}" x2="250" y2="{{ sub $y 20 }}" style="{{ printf "transform-origin:250px %dpx" $y | safeCSS }}"/>
+    <circle class="lamp" cx="290" cy="{{ sub $y 18 }}" r="6"/>
+    <rect class="doc" x="392" y="{{ sub $y 28 }}" width="120" height="56" rx="3"/>
+    <path class="doc-lines" d="{{ printf "M404 %dH476M404 %dH500" (add $y 8) (add $y 17) }}"/>
+    <text class="t t-xs t-b" x="404" y="{{ sub $y 8 }}">{{ index $r 2 }}</text>
+  </g>
+  {{- end }}
+  <g class="a2">
+    <text class="t t-xs t-value" x="250" y="220" text-anchor="middle">checks the rule</text>
+    <text class="t t-xs t-value" x="250" y="235" text-anchor="middle">the owner agreed</text>
+    <text class="t t-xxs t-cost" x="452" y="229" text-anchor="middle">held at yesterday's</text>
+    <text class="t t-xxs t-cost" x="452" y="242" text-anchor="middle">good version</text>
+  </g>
+  <text class="t t-xxs t-cost a1" x="160" y="210" text-anchor="middle">a bad run</text>
+</svg>
