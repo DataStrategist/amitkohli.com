@@ -1,170 +1,53 @@
-{{/* Custom homepage: hero, scroll story, world map, ontology network, next steps.
-     Behaviour lives in assets/js/home.js. Without JS, or with reduced motion, the
-     story renders as plain stacked sections. */}}
+{{/* Custom homepage: who I am, logos, map, then seven chapters on how I work, then the
+     topics network and next steps. Behaviour lives in assets/js/home.js.
+     Each chapter's scene is rendered in its finished state. On wide screens without reduced
+     motion, home.js pins the chapter and steps the scene through its k classes on scroll. */}}
+{{ $ep03 := site.GetPage "/series/03-why-you-cant-answer-next-years-questions-disaggregated-data" }}
 {{ $ep02 := site.GetPage "/series/02-how-a-quick-excel-becomes-a-500k-data-project-that-fails" }}
 {{ $ep05 := site.GetPage "/series/05-knowledge-graphs-101-mapping-52-weeks-of-data-concepts" }}
+{{ $ep08 := site.GetPage "/series/08-write-it-down" }}
 {{ $ep13 := site.GetPage "/series/13-raw-data-has-no-common-sense" }}
-{{ $ep23 := site.GetPage "/series/23-the-problem-with-averages" }}
+{{ $ep15 := site.GetPage "/series/15-generalising-a-solution-is-where-product-design-begins" }}
+{{ $ep18 := site.GetPage "/series/18-your-ai-problems-are-not-staff-problems" }}
 {{ $ep27 := site.GetPage "/series/27-scaffolding-for-ai" }}
-{{ $ep31 := site.GetPage "/series/31-your-case-when-is-not-a-specification" }}
-{{ $talkUseless := site.GetPage "/talks/data-is-still-useless" }}
-{{ $commandCenter := site.GetPage "/blog/2016-05-29-track-your-local-r-scheduled-tasks-with-commandcenter2000" }}
-{{ $taxi := site.GetPage "/blog/2015-11-16-10-things-you-didnt-know-about-taxi-costs-in-accra" }}
+{{ $ep30 := site.GetPage "/series/30-one-row-per-what" }}
+{{ $ep32 := site.GetPage "/series/32-untrustworthy-is-not-a-diagnosis" }}
+{{ $talkLeap := site.GetPage "/talks/leap-and-how-to-bring-data-to-life-in-your-organisation" }}
+{{ $talkRaw := site.GetPage "/talks/from-raw-data-to-real-insights" }}
 {{ $flicks := site.GetPage "/blog/2015-10-13-chick-flicks-vs-action-movies" }}
 {{ $chords := site.GetPage "/blog/2015-03-01-chord-progressions-of-5-000-songs" }}
+{{ $sides := site.Data.home_sides }}
+{{ $costCards := slice (index $sides.cost 0) (index $sides.cost 1) (index $sides.cost 4) (index $sides.cost 5) }}
+{{ $valueCards := slice (index $sides.value 0) (index $sides.value 1) (index $sides.value 2) (index $sides.value 5) }}
 
 <div class="home-story">
 
   <header class="home-hero">
     <img class="home-hero-photo" src="{{ "img/about.jpg" | relURL }}" alt="Amit Kohli" width="132" height="132">
     <h1 class="home-hero-name">{{ .Site.Params.displayName | default .Site.Title }}</h1>
-    <p class="home-hero-lede">{{ .Site.Params.description }}</p>
-    <p class="home-hero-body">
-      I write the R code, and I also sit down with the people who depend on the numbers. I started out as an environmental engineer, then worked in UN agencies and international development, and now I lead data insights at Access Social Care. The tech has changed a lot since I started, but I still spend a lot of my time getting people to agree on what a number means.
-    </p>
-    <p class="home-hero-hint" aria-hidden="true">This is roughly how it goes when someone asks me to help &darr;</p>
+    <p class="home-hero-lede">I'm a data leader who still does the technical work as well as the strategy, and I've spent my whole career trying to make the world a bit better with data.</p>
   </header>
 
-  <section class="story" aria-label="How I work">
-    <div class="story-frame" data-step="0">
-      <div class="story-stage" aria-hidden="true">{{ partial "home/reno-scene.html" (dict "s" 0 "live" true) }}</div>
-
-      <article class="story-panel" data-step="0">
-        <div class="story-body">
-          <h2>Let's see what's here.</h2>
-          <p>When I get a new dataset I always start by having a good look at it. Here's 200 people and their average, and on average everyone's fine! Then I filter on something as simple as who contacted us twice, and they form a diamond with the average in the middle, where almost none of them are.</p>
-          {{ with $ep23 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
-        </div>
-        <figure class="scene">
-          {{ $a1 := "Illustrative scatter of 200 people. A filter tints one group, which forms a diamond around the average." }}
-          {{ $a2 := "The same dots after the diamond has turned square and lain flat along the ground, with the other dots heaped on top." }}
-          <div class="scene-pair">
-            {{ partial "home/reno-scene.html" (dict "s" 1 "live" false "label" $a1) }}
-            {{ partial "home/reno-scene.html" (dict "s" 2 "live" false "label" $a2) }}
-          </div>
-          <figcaption class="scene-note">Illustrative data, 200 made-up people. <span>The filtered group forms a diamond around the average, then it turns into a square and settles on the ground.</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="story-panel" data-step="1">
-        <div class="story-body">
-          <h2>Why do you want a warehouse?</h2>
-          <p>They're usually right that something's wrong, the reports really don't match and someone has already got a quote for fixing it. I ask why a few more times, and it tends to end at a number that three teams use and none of them looks after.</p>
-          {{ with $ep02 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: how a 'quick Excel' turns into a project that fails</a></p>{{ end }}
-        </div>
-        <figure class="scene">
-          {{ $a := "A shiny data warehouse roof balanced on a heap of dots, with three layers dug out below the ground. The bottom layer reads: no one owns the number." }}
-          {{ partial "home/reno-scene.html" (dict "s" 5 "live" false "label" $a) }}
-          <figcaption class="scene-note">Illustrative. <span>A shiny roof has landed on the heap, and three rounds of why have dug down to the layer underneath.</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="story-panel" data-step="2">
-        <div class="story-body">
-          <h2>Where does this number come from?</h2>
-          <p>We trace each input back to where it came from and who looks after it, and most of them turn out fine. Then there's the one that decides whether someone who moved council mid-year counts once or twice, which was never agreed and came from a bug fix on a Friday afternoon. That one gets written down in a document people can read and argue with.</p>
-          {{ with $ep31 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: a counting rule that was never agreed</a></p>{{ end }}
-        </div>
-        <figure class="scene">
-          {{ $a := "Three inputs feed a switch that sets a number. Two now show a source and an owner. The third is a bug fix from one Friday with no owner." }}
-          {{ partial "home/reno-scene.html" (dict "s" 8 "live" false "label" $a) }}
-          <figcaption class="scene-note">Illustrative. <span>Three question marks feeding a switch have become named sources, and the last one is a Friday bug fix.</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="story-panel" data-step="3">
-        <div class="story-body">
-          <h2>What are we trying to do here?</h2>
-          <p>From further back you can see everything that got added because it was easier than asking, and how much of it is leaning on the rest. Once we've agreed what the organisation is actually trying to do, a lot of that can go. I've got a whole talk on why data is still very difficult to turn into action.</p>
-          {{ with $talkUseless }}<p class="story-link"><a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a></p>{{ end }}
-        </div>
-        <figure class="scene">
-          {{ $a := "The house from further back. Dashed outlines show where add-ons used to lean on it. The walls are straight, and arrows carry the load from the roof down to the ground." }}
-          {{ partial "home/reno-scene.html" (dict "s" 11 "live" false "label" $a) }}
-          <figcaption class="scene-note">Illustrative. <span>The add-ons leaning on the walls have gone, leaving dashed outlines. The walls stand straight and the load runs down to the ground.</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="story-panel" data-step="4">
-        <div class="story-body">
-          <h2>Behaviour changes at three sessions.</h2>
-          <p>Plot raw attendance by date and it looks flat, so people write off perfectly good data as not ready for AI. The people running the sessions know three is the threshold. When we add that as a column the step shows up!</p>
-          {{ with $ep13 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
-        </div>
-        <figure class="scene">
-          {{ $a := "Attendance dots sorted by sessions attended, lifting into a step at three sessions, with a staircase built along the step." }}
-          {{ partial "home/reno-scene.html" (dict "s" 14 "live" false "label" $a) }}
-          <figcaption class="scene-note">Illustrative data. <span>Flat by date. Sorted by sessions attended, everyone from the third session lifts into a step, and the stairs carry on from it.</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="story-panel" data-step="5">
-        <div class="story-body">
-          <h2>Someone's still doing this by hand.</h2>
-          <p>It usually works, but then the one person who knows the steps goes on holiday. I like each job on a schedule with a green or red light, and a bad run should stop where it is. Back in 2016 I built a page that showed those lights for my R scripts and called it the CommandCenter2000!!! Yes, it's Y2K compliant!</p>
-          {{ with $commandCenter }}<p class="story-link"><a href="{{ .RelPermalink }}">Read: {{ .Title }}</a> or <a href="https://github.com/DataStrategist/CommandCenter" target="_blank" rel="noopener">the code</a></p>{{ end }}
-        </div>
-        <figure class="scene">
-          {{ $a := "Three scheduled pipes run through the cellar into a panel called CommandCenter2000. Two have green lights. The middle one has a red light and has stopped at a closed valve." }}
-          {{ partial "home/reno-scene.html" (dict "s" 17 "live" false "label" $a) }}
-          <figcaption class="scene-note">Illustrative. <span>The buckets passed along by hand are now scheduled pipes, and the run that failed has stopped at its valve.</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="story-panel" data-step="6">
-        <div class="story-body">
-          <h2>The AI only sees what it needs.</h2>
-          <p>I set up an AI tool the way you'd start a new employee, with minimal permissions and a written record of what actually happened. It gets more access as that record builds up, and that takes a while.</p>
-          {{ with $ep27 }}<p class="story-link"><a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a></p>{{ end }}
-        </div>
-        <figure class="scene">
-          {{ $a := "The finished house. Upstairs a robot with no keys stands by an open logbook, and three doors marked read, draft and send have unlocked as entries built up." }}
-          {{ partial "home/reno-scene.html" (dict "s" 21 "live" false "label" $a) }}
-          <figcaption class="scene-note">Illustrative. <span>Upstairs, the robot has lost its keys, the logbook is open and each door unlocked as the entries built up.</span></figcaption>
-        </figure>
-      </article>
-    </div>
-    <div class="story-steps" aria-hidden="true">
-      {{ range $i, $panel := slice 0 0 0 1 1 1 2 2 2 3 3 3 4 4 4 5 5 5 6 6 6 6 }}<div data-step="{{ $panel }}" data-s="{{ $i }}"></div>{{ end }}
-    </div>
+  {{ with site.Data.logos }}
+  <section class="home-logos" aria-label="Organisations I've worked for">
+    <ul>
+      {{ range . }}
+      {{ $src := .file }}
+      {{ if not (or (hasPrefix $src "img/") (hasPrefix $src "/")) }}{{ $src = printf "img/logos/%s" $src }}{{ end }}
+      <li>
+        {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ end }}
+        <img src="{{ $src | relURL }}" alt="{{ .name }}" loading="lazy" height="40">
+        {{ if .url }}</a>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
   </section>
-
-  <section class="home-sides" aria-label="The two sides of the work">
-    <div class="side side-cost">
-      <h2>Stop the bleeding</h2>
-      <p class="side-intro">The bleeding is usually boring stuff like staff time, shelved numbers and work that only one person remembers how to do. I've run into all of these, and I made a video or a talk about each one so you can see what I'd do.</p>
-      {{ partial "home/side-list.html" site.Data.home_sides.cost }}
-    </div>
-    <div class="side side-value">
-      <h2>The fun side</h2>
-      <p class="side-intro">Once the basics work, you can start doing things with the data that nobody budgeted for. This is my favourite part, and I've done some of it for free, like the COVID map below.</p>
-      {{ partial "home/side-list.html" site.Data.home_sides.value }}
-    </div>
-  </section>
-
-  <section class="home-curious" aria-labelledby="curious-heading">
-    <div class="curious-case">
-      <p class="story-kicker">Accra</p>
-      <h2 id="curious-heading">The time we were wrong about taxis</h2>
-      <p>Living in Accra, we were sure we paid more for taxis because we were foreigners. So we asked around and 52 people filled in our form.</p>
-      <p class="curious-hypothesis"><span>Hypothesis: foreigners pay more</span><b>Nope!</b></p>
-      <p>It turned out we were wrong, and as my co-author put it in the post, "Amit and I just suck at negotiating."</p>
-      {{ with $taxi }}<p class="story-link"><a href="{{ .RelPermalink }}">Read: {{ .Title }}</a></p>{{ end }}
-    </div>
-    <div class="curious-more">
-      <figure>
-        <img src="{{ "img/new/movieSentiments.jpg" | relURL }}" alt="Hand-drawn chart on graph paper tracking the emotions of Shrek, Fiona, Donkey and Farquaad through the film" width="501" height="501" loading="lazy">
-        <figcaption>I also once plotted the feelings of Shrek, Fiona, Donkey and Lord Farquaad by hand on graph paper. There's more movie stuff here:{{ with $flicks }} <a href="{{ .RelPermalink }}">Chick flicks vs action movies</a>{{ end }}</figcaption>
-      </figure>
-      <p>I do this kind of thing for fun too. A question gets stuck in my head and I go and count it, like {{ with $chords }}<a href="{{ .RelPermalink }}">which chords follow which in 5,000 songs</a>{{ end }} (4-1-5-6 is in 327 of them!).</p>
-    </div>
-  </section>
+  {{ end }}
 
   <section class="home-map" aria-labelledby="map-heading">
     <div class="home-section-head">
-      <p class="story-kicker">Countries</p>
-      <h2 id="map-heading">The countries I've lived and worked in</h2>
-      <p>Some of these I just lived in. In the others I was out in the field, building the technical side or leading the work. Pick a type of work, or hover over or tap a country.</p>
+      <h2 id="map-heading">Who I've worked for, and where</h2>
+      <p>Some of these I lived in, and in the others I was in the field, doing the technical side or leading the work. Hover over or tap a country, or pick a type of work.</p>
     </div>
     <div class="map-filters" role="group" aria-label="Filter by type of work"></div>
     <div class="map-stage">
@@ -180,14 +63,213 @@
     </details>
   </section>
 
+  <section class="home-turn" aria-label="How I work">
+    <p>This is roughly how it goes when someone asks me to&nbsp;help</p>
+  </section>
+
+  <div class="story">
+
+    {{/* 1 */}}
+    <section class="chapter" data-steps="4" aria-labelledby="ch1">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">1</p>
+            <h2 id="ch1">Keep asking why until it stops being anyone's fault</h2>
+            <p class="chapter-value"><b>No-blame culture.</b> People don't make mistakes. Problems are most often down to unrealistic processes and governance.</p>
+            <p>When someone asks me for a new dashboard they're usually right that something's wrong. I ask why a few times, gently, and it tends to end at a number that three teams use and none of them looks after. People are much more honest about that kind of thing when they can see they won't get in trouble for it.</p>
+            <p class="chapter-links">
+              {{ with $ep30 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+              {{ with $ep32 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-whys.html" (dict "label" "A request for a new dashboard, with three rounds of why dug below it. The reports don't match, because each team keeps its own version, because the number has no owner. The fix is one owner and one agreed rule.") }}
+            <figcaption class="scene-note">Illustrative. Three rounds of why, from a request for a dashboard down to a number that has no owner.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 3 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
+    {{/* 2 */}}
+    <section class="chapter" data-steps="4" aria-labelledby="ch2">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">2</p>
+            <h2 id="ch2">Find out where you actually are before fixing anything</h2>
+            <p class="chapter-value"><b>No judgement.</b> Every organisation sits somewhere on this, and the goal is balance.</p>
+            <p>I want to know which of these pillars is carrying most of the weight. A lot of good organisations still run on paper and goodwill, and I've also seen great software bought that only two people know how to use. Both are fine places to start from. What I'm aiming for is getting the pillars roughly even, because that's what lets the roof get bigger.</p>
+            <p class="chapter-links">
+              {{ with $talkLeap }}<a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a>{{ end }}
+              {{ with $talkRaw }}<a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            <div class="scene-live">
+              {{ partial "home/scene-leap.html" (dict "state" 3 "live" true "label" "A building with value as the roof, people, process and tools as the pillars, and theory as the base. It changes shape four times. When one pillar is thin it shows in orange, and the roof is only deep when all three pillars are even.") }}
+            </div>
+            <div class="scene-static">
+              <p class="leap-key">Pillars, left to right: people, process, tools. Roof: value. Base: theory. Orange means a thin pillar.</p>
+              <div class="leap-grid">
+                {{ $bases := slice "Base: programme theory" "Base: IT and data theory" "Base: theory unclear" "Base: programme and data theory" }}
+                {{ range $i, $n := slice "Mostly people and paper" "Mostly tools" "Run by an outside contractor" "Balanced" }}
+                <div>
+                  {{ partial "home/scene-leap.html" (dict "state" $i "live" false "label" $n) }}
+                  <p>{{ $n }}<span>{{ index $bases $i }}</span></p>
+                </div>
+                {{ end }}
+              </div>
+            </div>
+            <figcaption class="scene-note">Redrawn from my 2018 talks. The roof is what the organisation gets out of its data, and it only gets deep when the pillars are even.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 3 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
+    {{/* 3 */}}
+    <section class="chapter" data-steps="4" aria-labelledby="ch3">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">3</p>
+            <h2 id="ch3">Get curious when the plan fails</h2>
+            <p class="chapter-value"><b>Fail fast.</b> Getting accurate user requirements is much trickier than people think. Quick iteration helps debug that.</p>
+            <p>Most plans test one idea, and if it doesn't work that's the end of it. When the raw data is kept somewhere you can get back to, a fail turns into a question and you can go and look. Something interesting usually falls out, like the people who came three or more times doing much better than the average let on.</p>
+            <p class="chapter-links">
+              {{ with $ep13 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-loop.html" (dict "label" "The same plan and the same fail, followed two ways. Without a data system the story ends with a request for another try being declined. With one, the fail leads to the actual data and some analysis, where the people who came three or more times turn out to be above target, and round again to wins and learning.") }}
+            <figcaption class="scene-note">Illustrative data. Same plan, same fail. With the raw data kept, colouring the people who came three or more times shows where the programme did work.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 3 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
+    {{/* 4 */}}
+    <section class="chapter" data-steps="3" aria-labelledby="ch4">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">4</p>
+            <h2 id="ch4">Make the things you have to do run by themselves</h2>
+            <p class="chapter-value"><b>Start where you are.</b> Resist the urge to build the perfect system. Build the minimum viable product.</p>
+            <p>Data work has two sides and I move between them all the time. One is the stuff an organisation has to get right, like the statutory returns and the board report, and it's a cost centre in the sense that doing it well mostly means nothing goes wrong. Because people were honest back in step one about where the numbers come from, each check can test a rule somebody actually agreed, and a bad run stops at the valve before it reaches anyone.</p>
+            <p class="chapter-links">
+              {{ with $ep02 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: how a quick Excel turns into a data project that fails</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-pipes.html" (dict "label" "Three scheduled pipelines run from case records, finance and the helpline to a board report, a statutory return and a team dashboard. A bad run on the finance pipeline stops at its check, which tests the rule the owner agreed, and the statutory return keeps yesterday's good version.") }}
+            <figcaption class="scene-note">Illustrative. A bad run on the middle pipeline stops at its check, and the return it feeds keeps the last good version.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 2 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+    <aside class="chapter-extras extras-cost" aria-label="Examples of the things an organisation has to do">
+      <p class="extras-head">A few of the must-do problems I've made videos and talks about</p>
+      {{ partial "home/side-list.html" $costCards }}
+    </aside>
+
+    {{/* 5 */}}
+    <section class="chapter" data-steps="6" aria-labelledby="ch5">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">5</p>
+            <h2 id="ch5">Then the fun part, putting datasets together</h2>
+            <p class="chapter-value"><b>Pit of success.</b> We're trying to make success the only possible outcome.</p>
+            <p>The other side is where the value is, and it's my favourite bit. Finance knows what's been spent and the monitoring team knows what's been achieved, and once you join them on project and date you can see who's on track for the year. After that I like to lay the same table out so each person can find their own bit of it, whether that's one project or the whole lot.</p>
+            <p class="chapter-links">
+              {{ with $ep03 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene scene-two">
+            {{ partial "home/scene-join.html" (dict "label" "Finance data and monitoring data, joined on project and date, make a chart of indicator achievement against budget spent. Dashed lines at 70 percent split it into four quadrants: underspent and underperforming, underspent and overperforming, overspent and overperforming, overspent and underperforming. One project's path climbs into underspent and overperforming.") }}
+            <div class="scene-live">
+              {{ partial "home/scene-views.html" (dict "live" true "label" "A table of ten projects by data upload, indicators current and percent of target reached, highlighted by row for project managers, by column for topic leads, then as one block for an executive, where the two projects with late uploads are also the furthest behind.") }}
+            </div>
+            <div class="scene-static">
+              {{ partial "home/scene-views.html" (dict "live" false "label" "The same ten-project table three ways: by row for each project, by column for each topic, and as one block for an executive overview.") }}
+            </div>
+            <figcaption class="scene-note">Illustrative data. One project traced through the year, then the same ten-project table read by row, by column and as a whole.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 5 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+    <aside class="chapter-extras extras-value" aria-label="Examples of putting data together">
+      <p class="extras-head">Some of the fun ones</p>
+      {{ partial "home/side-list.html" $valueCards }}
+    </aside>
+
+    {{/* 6 */}}
+    <section class="chapter" data-steps="3" aria-labelledby="ch6">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">6</p>
+            <h2 id="ch6">Give AI a scaffold before you give it the keys</h2>
+            <p class="chapter-value">I believe in AI, but I believe in controlling it.</p>
+            <p>I use AI every day and it's brilliant at a lot of things. I set it up the way you'd start a new employee, with access to very little and a written record of what it actually did. The door opens a bit further each time that record shows it can be trusted, and it takes longer than people would like!</p>
+            <p class="chapter-links">
+              {{ with $ep27 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+              {{ with $ep18 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-stack.html" (dict "mode" "ai" "label" "A stack with pipelines at the bottom, analysis above and AI on top behind a door. As the log of what the AI did grows from empty to six months, its door opens from no access to read, then to read and draft.") }}
+            <figcaption class="scene-note">Illustrative. The AI sits on top of the pipelines and the analysis, and its door opens further as the log of what it did gets longer.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 2 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
+    {{/* 7 */}}
+    <section class="chapter" data-steps="3" aria-labelledby="ch7">
+      <div class="chapter-frame">
+        <article class="chapter-panel">
+          <div class="chapter-body">
+            <p class="chapter-num">7</p>
+            <h2 id="ch7">Build it so the team doesn't need me</h2>
+            <p class="chapter-value"><b>Diversity.</b> I strongly believe in the value of diverse teams, and in treating people equally.</p>
+            <p>The last part of the job is making myself unnecessary. Everything gets written down and handed to the people who'll run it, and I'd much rather they changed it than kept it exactly how I left it. A team where people see things differently will spot problems I'd have walked straight past.</p>
+            <p class="chapter-links">
+              {{ with $ep15 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+              {{ with $ep08 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
+            </p>
+          </div>
+          <figure class="scene">
+            {{ partial "home/scene-stack.html" (dict "mode" "team" "label" "The finished stack with the team working on it. My figure steps out to the side, the pipelines keep running, and a new chart appears that the team added.") }}
+            <figcaption class="scene-note">Illustrative. I step out, the pipelines keep running, and the team adds something of its own.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 2 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+    </section>
+
+  </div>
+
   <section class="home-network" aria-labelledby="network-heading">
     <div class="home-section-head">
-      <p class="story-kicker">Topics</p>
-      <h2 id="network-heading">The topics I've worked on</h2>
-      <p>This is an interactive map of the technologies, domains and approaches I've worked with, 200+ concepts across 296 projects. Hover over something for details, or click on it, or drag it around.</p>
+      <h2 id="network-heading">Thinking like this has taken me into a very varied career</h2>
+      <p>This is a map of the technologies, domains and approaches I've worked with, 200+ concepts across 296 projects. Hover over something for details, click on it, or drag it around.</p>
     </div>
     <div id="ontology-network" data-src="{{ "data/ontology.json" | relURL }}" data-lib="{{ "js/vis-network.min.js" | relURL }}"></div>
     {{ with $ep05 }}<p class="home-network-note">I also mapped the concepts behind my video series the same way: <a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">{{ .Title }}</a>.</p>{{ end }}
+    <div class="home-range">
+      <figure>
+        <img src="{{ "img/new/movieSentiments.jpg" | relURL }}" alt="Hand-drawn chart on graph paper tracking the emotions of Shrek, Fiona, Donkey and Farquaad through the film" width="501" height="501" loading="lazy">
+      </figure>
+      <p>Some of it I do just for fun. I once plotted how Shrek, Fiona, Donkey and Lord Farquaad feel through the whole film by hand on graph paper{{ with $flicks }}, and wrote about <a href="{{ .RelPermalink }}">chick flicks vs action movies</a>{{ end }}. I also counted {{ with $chords }}<a href="{{ .RelPermalink }}">which chords follow which in 5,000 songs</a>{{ end }}, and 4-1-5-6 is in 327 of them!</p>
+    </div>
   </section>
 
   <section class="value-cards">

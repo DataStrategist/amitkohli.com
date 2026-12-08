@@ -1,0 +1,81 @@
+{{/* Section 5, first picture: finance and monitoring data, separate, then joined into the
+     quadrant chart, then one project traced through the year.
+     Steps k0 to k2 here; k3 to k5 belong to the table that replaces it on the pinned version. */}}
+{{- $x0 := 64.0 -}}{{- $xs := 4.4 -}}{{- $y0 := 422.0 -}}{{- $ys := 3.1 -}}
+{{- $path := slice (slice 2 0) (slice 2 13) (slice 2 15) (slice 34 33) (slice 35 50) (slice 38 50) (slice 44 50) (slice 44 70) (slice 44 72) (slice 44 75) -}}
+{{- $d := "" -}}
+{{- range $i, $p := $path }}{{ $d = printf "%s%s%.1f %.1f" $d (cond (eq $i 0) "M" "L") (add $x0 (mul $xs (index $p 0))) (sub $y0 (mul $ys (index $p 1))) }}{{ end -}}
+<svg class="sv quad k0 k1 k2 k3 k4 k5" data-base="sv quad" data-k viewBox="0 0 520 470" role="img" aria-label="{{ .label }}">
+  <defs>
+    <linearGradient id="quad-up" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" style="stop-color:var(--story-value);stop-opacity:0"/>
+      <stop offset="1" style="stop-color:var(--story-value);stop-opacity:0.32"/>
+    </linearGradient>
+    <linearGradient id="quad-over" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0.45" style="stop-color:var(--story-cost);stop-opacity:0"/>
+      <stop offset="1" style="stop-color:var(--story-cost);stop-opacity:0.38"/>
+    </linearGradient>
+    <linearGradient id="quad-under" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0.5" style="stop-color:var(--role-leadership);stop-opacity:0"/>
+      <stop offset="1" style="stop-color:var(--role-leadership);stop-opacity:0.3"/>
+    </linearGradient>
+    <marker id="quad-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrowhead" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <g class="src-l">
+    <rect class="card" x="14" y="10" width="200" height="52" rx="4"/>
+    <text class="t t-s t-b" x="28" y="33">Finance system</text>
+    <text class="t t-xxs t-m" x="28" y="50">spend by project and month</text>
+  </g>
+  <g class="src-r">
+    <rect class="card" x="306" y="10" width="200" height="52" rx="4"/>
+    <text class="t t-s t-b" x="320" y="33">Monitoring system</text>
+    <text class="t t-xxs t-m" x="320" y="50">indicators by project and quarter</text>
+  </g>
+  <g class="a1">
+    <path class="bridge" d="M214 36Q260 6 306 36"/>
+    <path class="bridge-deck" d="M214 40H306"/>
+    <path class="flow" d="M260 44V96" marker-end="url(#quad-arrow)"/>
+    <text class="t t-xxs t-blue" x="268" y="80">joined on project and date</text>
+  </g>
+
+  <g class="chart a1">
+    <rect class="plot" x="64" y="112" width="440" height="310"/>
+    <rect x="64" y="112" width="440" height="310" fill="url(#quad-under)"/>
+    <rect x="64" y="112" width="440" height="310" fill="url(#quad-up)"/>
+    <rect x="64" y="112" width="440" height="310" fill="url(#quad-over)"/>
+    <line class="today" x1="372" y1="112" x2="372" y2="422"/>
+    <line class="today" x1="64" y1="205" x2="504" y2="205"/>
+    <text class="t t-xxs t-m" x="366" y="126" text-anchor="end">today, 70% through the year</text>
+    <text class="t t-xxs t-m" x="498" y="199" text-anchor="end">on track for today</text>
+    <text class="t t-xs t-b" x="78" y="140">Underspent,</text>
+    <text class="t t-xs t-b" x="78" y="155">overperforming</text>
+    <text class="t t-xs t-b" x="492" y="146" text-anchor="end">Overspent,</text>
+    <text class="t t-xs t-b" x="492" y="161" text-anchor="end">overperforming</text>
+    <text class="t t-xs t-b" x="360" y="390" text-anchor="end">Underspent,</text>
+    <text class="t t-xs t-b" x="360" y="405" text-anchor="end">underperforming</text>
+    <text class="t t-xs t-b" x="492" y="390" text-anchor="end">Overspent,</text>
+    <text class="t t-xs t-b" x="492" y="405" text-anchor="end">underperforming</text>
+    <line class="axis" x1="64" y1="422" x2="504" y2="422"/>
+    <line class="axis" x1="64" y1="112" x2="64" y2="422"/>
+    <text class="t t-xxs t-m" x="64" y="438" text-anchor="middle">0</text>
+    <text class="t t-xxs t-m" x="284" y="438" text-anchor="middle">50</text>
+    <text class="t t-xxs t-m" x="504" y="438" text-anchor="end">100</text>
+    <text class="t t-xxs t-m" x="58" y="426" text-anchor="end">0</text>
+    <text class="t t-xxs t-m" x="58" y="271" text-anchor="end">50</text>
+    <text class="t t-xxs t-m" x="58" y="120" text-anchor="end">100</text>
+    <text class="t t-xs" x="284" y="458" text-anchor="middle">Budget spent (%)</text>
+    <text class="t t-xs" x="0" y="0" text-anchor="middle" transform="translate(30 267) rotate(-90)">Indicator achievement (%)</text>
+  </g>
+
+  <g class="trace a2">
+    <path class="trace-line" pathLength="1" d="{{ $d }}"/>
+    {{- range $i, $p := $path }}
+    <circle class="trace-dot" cx="{{ add $x0 (mul $xs (index $p 0)) }}" cy="{{ sub $y0 (mul $ys (index $p 1)) }}" r="5" style="{{ printf "--i:%d" $i | safeCSS }}"/>
+    {{- end }}
+    <text class="t t-xs t-blue t-b" x="246" y="180" text-anchor="end">one project,</text>
+    <text class="t t-xs t-blue t-b" x="246" y="195" text-anchor="end">month by month</text>
+  </g>
+</svg>

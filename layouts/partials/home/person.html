@@ -1,0 +1,12 @@
+{{/* A simple standing figure. Args: x, floor (y of the feet), h (height), cls, hair (bool). */}}
+{{- $top := sub .floor .h -}}
+{{- $bodyH := int (mul .h 0.42) -}}
+{{- $hip := add (add $top 16) (sub $bodyH 3) -}}
+<g class="{{ .cls }}">
+  <path class="p-legs" d="{{ printf "M%d %dL%d %dM%d %dL%d %d" (sub .x 4) $hip (sub .x 5) .floor (add .x 4) $hip (add .x 5) .floor }}"/>
+  <rect class="p-body" x="{{ sub .x 9 }}" y="{{ add $top 16 }}" width="18" height="{{ $bodyH }}" rx="7"/>
+  {{- if .hair }}
+  <path class="p-hair" d="{{ printf "M%d %dQ%d %d %d %dV%d" (sub .x 8) (add $top 9) .x (sub $top 4) (add .x 8) (add $top 9) (add $top 22) }}"/>
+  {{- end }}
+  <circle class="p-head" cx="{{ .x }}" cy="{{ add $top 7 }}" r="7"/>
+</g>

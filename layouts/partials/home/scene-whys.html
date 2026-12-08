@@ -1,0 +1,49 @@
+{{/* Section 1: three rounds of why, dug below the ground.
+     Steps: k0 the ask, k1-k3 one band per why. Rendered with every k class (finished state);
+     home.js swaps them on the pinned version. */}}
+<svg class="sv whys k0 k1 k2 k3" data-base="sv whys" data-k viewBox="0 0 520 470" role="img" aria-label="{{ .label }}">
+  <rect class="earth" x="0" y="100" width="520" height="370"/>
+  <line class="ground" x1="0" y1="100" x2="520" y2="100"/>
+
+  <g class="ask">
+    <rect class="bubble" x="110" y="22" width="300" height="48" rx="24"/>
+    <text class="t t-serif t-lg" x="260" y="52" text-anchor="middle">&ldquo;Can we get a new dashboard?&rdquo;</text>
+  </g>
+
+  <g class="dig a1">
+    <text class="t t-why" x="58" y="166" text-anchor="end">Why?</text>
+    <rect class="band" x="70" y="114" width="436" height="88" rx="6"/>
+    <text class="t t-b" x="86" y="139">The reports don't match</text>
+    {{- range $i, $c := slice (slice "412" "board report") (slice "398" "monthly return") (slice "431" "dashboard") }}
+    {{- $x := add 86 (mul $i 140) }}
+    <rect class="chip" x="{{ $x }}" y="152" width="128" height="38" rx="4"/>
+    <text class="t t-serif t-num" x="{{ add $x 10 }}" y="178">{{ index $c 0 }}</text>
+    <text class="t t-xxs t-m" x="{{ add $x 48 }}" y="175">{{ index $c 1 }}</text>
+    {{- end }}
+  </g>
+
+  <g class="dig a2">
+    <text class="t t-why" x="58" y="258" text-anchor="end">Why?</text>
+    <rect class="band" x="70" y="212" width="436" height="88" rx="6"/>
+    <text class="t t-b" x="86" y="237">Each team keeps its own version</text>
+    {{- range $i, $c := slice (slice "Finance" "by referral date") (slice "Operations" "by start date") (slice "Performance" "open cases only") }}
+    {{- $x := add 86 (mul $i 140) }}
+    <rect class="sheet" x="{{ $x }}" y="250" width="24" height="32" rx="2"/>
+    <path class="sheet-lines" d="{{ printf "M%d 259H%dM%d 266H%dM%d 273H%d" (add $x 5) (add $x 19) (add $x 5) (add $x 19) (add $x 5) (add $x 15) }}"/>
+    <text class="t t-s" x="{{ add $x 32 }}" y="263">{{ index $c 0 }}</text>
+    <text class="t t-xs t-m" x="{{ add $x 32 }}" y="279">{{ index $c 1 }}</text>
+    {{- end }}
+  </g>
+
+  <g class="dig a3">
+    <text class="t t-why" x="58" y="354" text-anchor="end">Why?</text>
+    <rect class="band band-root" x="70" y="310" width="436" height="90" rx="6"/>
+    <text class="t t-b t-cost" x="86" y="335">The number has no owner</text>
+    <rect class="chip" x="86" y="348" width="320" height="38" rx="4"/>
+    <text class="t t-s" x="98" y="372">Clients supported this year</text>
+    <text class="t t-s t-m" x="294" y="372">Owner:</text>
+    <rect class="blank" x="344" y="356" width="52" height="22" rx="3"/>
+  </g>
+
+  <text class="t t-b t-value a3 late" x="288" y="440" text-anchor="middle">The fix: give it one owner and one agreed rule</text>
+</svg>

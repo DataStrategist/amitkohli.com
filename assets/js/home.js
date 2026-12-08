@@ -4,53 +4,53 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   /* --- Scroll story ---
-     Wide screens pin the panels over one shared scene and step through on scroll.
-     Everything else keeps the stacked layout, which needs no script. The scene's
-     CSS reads a class for every state reached so far: r0 r1 r2 ... */
+     Each chapter's scene ships in its finished state: the svg carries a class for every
+     step (k0 k1 ...). On wide screens without reduced motion the chapter pins and the
+     classes are swapped for the steps reached so far, driven by the spacers in
+     .chapter-steps crossing the middle of the viewport. Everything else stays stacked. */
   function initStory(story) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const frame = story.querySelector('.story-frame');
-    const panels = [...frame.querySelectorAll('.story-panel')];
-    const house = frame.querySelector('.story-stage svg');
     const wide = window.matchMedia('(min-width: 800px) and (min-height: 600px)');
-    let step = 0;
-    let state = 0;
+    const chapters = [...story.querySelectorAll('.chapter')].map((el) => ({
+      el,
+      last: el.querySelectorAll('.chapter-steps > div').length - 1,
+      svgs: [...el.querySelectorAll('svg[data-k]')],
+    }));
 
-    function setLinks(panel, on) {
-      panel.querySelectorAll('a').forEach((a) => { a.tabIndex = on ? 0 : -1; });
+    function setK(chapter, k) {
+      if (chapter.k === k) return;
+      chapter.k = k;
+      const reached = Array.from({ length: k + 1 }, (_, i) => `k${i}`).join(' ');
+      chapter.svgs.forEach((svg) => svg.setAttribute('class', `${svg.dataset.base} ${reached}`));
     }
 
-    function render() {
-      frame.dataset.step = step;
-      panels.forEach((panel) => {
-        const active = Number(panel.dataset.step) === step;
-        panel.classList.toggle('is-active', active);
-        setLinks(panel, active);
+    /* Chapters above the viewport are finished, chapters below haven't started. */
+    function settle() {
+      chapters.forEach((chapter) => {
+        const box = chapter.el.getBoundingClientRect();
+        if (box.bottom < window.innerHeight / 2) setK(chapter, chapter.last);
+        else if (box.top > window.innerHeight / 2) setK(chapter, 0);
       });
-      const reached = Array.from({ length: state + 1 }, (_, i) => `r${i}`);
-      house.setAttribute('class', `reno ${reached.join(' ')}`);
     }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!wide.matches) return;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const chapter = chapters.find((c) => c.el.contains(entry.target));
+        if (chapter) setK(chapter, Number(entry.target.dataset.k));
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    chapters.forEach((chapter) => {
+      chapter.el.querySelectorAll('.chapter-steps > div').forEach((el) => observer.observe(el));
+    });
 
     function applyMode() {
       story.classList.toggle('story-live', wide.matches);
-      if (wide.matches) {
-        render();
-      } else {
-        panels.forEach((panel) => setLinks(panel, true));
-      }
+      if (wide.matches) settle();
+      else chapters.forEach((chapter) => setK(chapter, chapter.last));
     }
-
-    const stepObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && wide.matches) {
-          step = Number(entry.target.dataset.step);
-          state = Number(entry.target.dataset.s);
-          render();
-        }
-      });
-    }, { rootMargin: '-50% 0px -50% 0px' });
-    story.querySelectorAll('.story-steps > div').forEach((el) => stepObserver.observe(el));
 
     wide.addEventListener('change', applyMode);
     applyMode();
@@ -62,6 +62,7 @@
     field: 'Field work',
     technical: 'Technical work',
     leadership: 'Leadership',
+    ancestry: "Family's from here",
   };
 
   function describe(place) {
@@ -94,6 +95,10 @@
     host.scrollLeft = (host.scrollWidth - host.clientWidth) / 2;
 
     const shapes = {};
+    /* Stripes for the countries my family is from, drawn over their own colour. */
+    svg.innerHTML = '<defs><pattern id="map-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+      + '<line class="map-hatch-line" x1="0" y1="0" x2="0" y2="5"/></pattern></defs>';
+
     data.countries.forEach(({ iso, d }) => {
       const path = document.createElementNS(SVG_NS, 'path');
       path.setAttribute('d', d);
@@ -106,7 +111,8 @@
     Object.entries(shapes).forEach(([iso, [path]]) => {
       svg.appendChild(path);
       const place = places[iso];
-      path.setAttribute('class', `map-place role-${place.roles[0]}`);
+      const role = place.roles.find((r) => r !== 'ancestry');
+      path.setAttribute('class', `map-place role-${role}`);
       path.setAttribute('tabindex', '0');
       path.setAttribute('aria-label', `${place.name}: ${describe(place)}`);
       const box = path.getBBox();
@@ -115,9 +121,17 @@
         marker.setAttribute('cx', box.x + box.width / 2);
         marker.setAttribute('cy', box.y + box.height / 2);
         marker.setAttribute('r', 7);
-        marker.setAttribute('class', `map-place map-marker role-${place.roles[0]}`);
+        marker.setAttribute('class', `map-place map-marker role-${role}`);
         svg.appendChild(marker);
         shapes[iso].push(marker);
+      }
+      if (place.roles.includes('ancestry')) {
+        const stripes = document.createElementNS(SVG_NS, 'path');
+        stripes.setAttribute('d', path.getAttribute('d'));
+        stripes.setAttribute('class', 'map-ancestry');
+        stripes.setAttribute('aria-hidden', 'true');
+        svg.appendChild(stripes);
+        shapes[iso].push(stripes);
       }
     });
 
