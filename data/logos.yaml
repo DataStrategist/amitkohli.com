@@ -1,8 +1,14 @@
+# group: work (default) = organisations I worked for; talk = places I have spoken at
 - name: Access Social Care
   file: img/logos/access-social-care.png
   url: https://www.accesscharity.org.uk
   width: 110
   height: 51
+- name: Ministry of Justice
+  file: img/logos/moj.png
+  url: https://www.gov.uk/government/organisations/ministry-of-justice
+  width: 73
+  height: 58
 - name: ACDI/VOCA
   file: img/logos/acdi-voca.png
   url: https://www.acdivoca.org
@@ -43,3 +49,51 @@
   url: https://www.neueda.com
   width: 182
   height: 31
+- name: "EARL conference"
+  file: img/logos/earl.png
+  url: https://earl-conference.com
+  width: 111
+  height: 50
+  group: talk
+- name: "Data Science Festival"
+  file: img/logos/data-science-festival.svg
+  url: https://datasciencefestival.com
+  width: 124
+  height: 45
+  group: talk
+- name: "Legal Geek"
+  file: img/logos/legal-geek.png
+  url: https://www.legalgeek.co
+  width: 85
+  height: 58
+  group: talk
+- name: "AI Engineer London"
+  file: img/logos/ai-engineer.svg
+  url: https://www.ai.engineer
+  width: 145
+  height: 39
+  group: talk
+- name: "MERL Tech"
+  file: img/logos/merl-tech.png
+  url: https://merltech.org
+  width: 47
+  height: 58
+  group: talk
+- name: "Humentum"
+  file: img/logos/humentum.svg
+  url: https://humentum.org
+  width: 101
+  height: 56
+  group: talk
+- name: "Society for International Development"
+  file: img/logos/sid.png
+  url: https://sidint.net
+  width: 90
+  height: 58
+  group: talk
+- name: "Parkinson's UK"
+  file: img/logos/parkinsons-uk.svg
+  url: https://www.parkinsons.org.uk
+  width: 156
+  height: 36
+  group: talk

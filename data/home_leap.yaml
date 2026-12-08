@@ -1,0 +1,10 @@
+# Chapter 2: the four shapes of organisation in scene order, each with one line on its problem.
+shapes:
+  - name: "Mostly people and paper"
+    problem: "Good work, but it lives in people's heads and on paper."
+  - name: "Overly technocratic"
+    problem: "Lots of expensive software that only two people can use."
+  - name: "Run by an outside contractor"
+    problem: "To change anything, you have to ring the contractor."
+  - name: "Balanced"
+    problem: "Each pillar carries its share, so the roof can grow."

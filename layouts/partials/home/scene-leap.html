@@ -2,18 +2,14 @@
      theory is the base. Four shapes, k0 to k3; each later class wins in the CSS.
      Args: state (int, the last k class to render), live (bool), label. */}}
 {{- $state := .state -}}
-{{- $names := slice "Mostly people and paper" "Mostly tools" "Run by an outside contractor" "Balanced" -}}
+{{- $shapes := site.Data.home_leap.shapes -}}
 {{- $bases := slice "Programme theory" "IT and data theory" "Theory?" "Programme theory and data theory" -}}
 <svg class="sv leap{{ if not .live }} leap-mini{{ end }}{{ range seq 0 $state }} k{{ . }}{{ end }}"{{ if .live }} data-base="sv leap" data-k{{ end }} viewBox="{{ if .live }}0 0 520 350{{ else }}0 72 520 274{{ end }}" role="img" aria-label="{{ .label }}">
   {{- if .live }}
-  {{- range $i, $n := $names }}
-  <text class="t t-serif t-title nm n{{ $i }}" x="260" y="34" text-anchor="middle">{{ $n }}</text>
+  {{- range $i, $sh := $shapes }}
+  <text class="t t-serif t-title nm n{{ $i }}" x="260" y="34" text-anchor="middle">{{ $sh.name }}</text>
+  <text class="t t-s t-m nm n{{ $i }}" x="260" y="60" text-anchor="middle">{{ $sh.problem }}</text>
   {{- end }}
-  <g class="leap-dots">
-    {{- range seq 0 3 }}
-    <circle class="ld ld{{ . }}" cx="{{ add 230 (mul . 20) }}" cy="54" r="4"/>
-    {{- end }}
-  </g>
   {{- end }}
 
   <g class="roof">

@@ -14,8 +14,6 @@
 {{ $ep32 := site.GetPage "/series/32-untrustworthy-is-not-a-diagnosis" }}
 {{ $talkLeap := site.GetPage "/talks/leap-and-how-to-bring-data-to-life-in-your-organisation" }}
 {{ $talkRaw := site.GetPage "/talks/from-raw-data-to-real-insights" }}
-{{ $flicks := site.GetPage "/blog/2015-10-13-chick-flicks-vs-action-movies" }}
-{{ $chords := site.GetPage "/blog/2015-03-01-chord-progressions-of-5-000-songs" }}
 {{ $sides := site.Data.home_sides }}
 {{ $costCards := slice (index $sides.cost 0) (index $sides.cost 1) (index $sides.cost 4) (index $sides.cost 5) }}
 {{ $valueCards := slice (index $sides.value 0) (index $sides.value 1) (index $sides.value 2) (index $sides.value 5) }}
@@ -29,7 +27,13 @@
   </header>
 
   {{ with site.Data.logos }}
-  <section class="home-logos" aria-label="Organisations I've worked for">
+  {{ $all := . }}
+  <section class="home-logos" aria-label="Organisations I've worked for and places I've spoken">
+    {{ range $g := slice (dict "key" "work" "label" "Worked for") (dict "key" "talk" "label" "Spoken at") }}
+    {{ $items := slice }}
+    {{ range $all }}{{ if eq (.group | default "work") $g.key }}{{ $items = $items | append . }}{{ end }}{{ end }}
+    {{ with $items }}
+    <p class="logos-label">{{ $g.label }}</p>
     <ul>
       {{ range . }}
       {{ $src := .file }}
@@ -41,6 +45,8 @@
       </li>
       {{ end }}
     </ul>
+    {{ end }}
+    {{ end }}
   </section>
   {{ end }}
 
@@ -54,17 +60,10 @@
       <div id="world-map"></div>
       <div class="map-card" aria-live="polite"></div>
     </div>
-    <details class="map-table">
-      <summary>All countries as a list</summary>
-      <table>
-        <thead><tr><th scope="col">Country</th><th scope="col">Type of work</th><th scope="col">ACDI/VOCA projects</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </details>
   </section>
 
   <section class="home-turn" aria-label="How I work">
-    <p>This is roughly how it goes when someone asks me to&nbsp;help</p>
+    <p>This is roughly how I work in a new&nbsp;place</p>
   </section>
 
   <div class="story">
@@ -75,17 +74,17 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">1</p>
-            <h2 id="ch1">Bad numbers usually come from processes nobody owns</h2>
+            <h2 id="ch1">First I learn how the place runs</h2>
             <p class="chapter-value"><b>No-blame culture.</b> People don't make mistakes. Problems are most often down to unrealistic processes and governance.</p>
-            <p>When someone asks me for a new dashboard they're usually right that something's wrong. I ask why a few times, gently, and it often ends at a number several teams use and nobody owns. People are much more honest about that kind of thing when they can see they won't get in trouble for it.</p>
+            <p>I spend a lot of my first weeks just watching. I sit with each team, follow a number from the case record all the way to the board pack, and find out who does what and why. The thing I was asked to fix is usually real, but the cause is normally further down, often a number that several teams rely on but no one is responsible for keeping right. People tell me far more about how things really work when they can see nobody's going to get in trouble for it.</p>
             <p class="chapter-links">
               {{ with $ep30 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
               {{ with $ep32 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
             </p>
           </div>
           <figure class="scene">
-            {{ partial "home/scene-whys.html" (dict "label" "A request for a new dashboard, with three rounds of why dug below it. The reports don't match, because each team keeps its own version, because the number has no owner. The fix is one owner and one agreed rule.") }}
-            <figcaption class="scene-note">Three rounds of why, from a request for a dashboard down to a number that has no owner.</figcaption>
+            {{ partial "home/scene-whys.html" (dict "label" "A request for a new dashboard, with what I find under it over time. On day one, the reports don't match. By week two, each team keeps its own version. By month two, the number turns out to have no owner. The fix is one owner and one agreed rule.") }}
+            <figcaption class="scene-note">A request for a new dashboard: what I know on day one, in week two and by month two.</figcaption>
           </figure>
         </article>
       </div>
@@ -100,7 +99,7 @@
             <p class="chapter-num">2</p>
             <h2 id="ch2">People, process and tools have to grow together</h2>
             <p class="chapter-value"><b>No judgement.</b> Every organisation is lopsided somewhere, and the goal is balance.</p>
-            <p>I want to know which of these pillars is carrying most of the weight. A lot of good organisations still run on paper and goodwill, and others buy great software that hardly anyone knows how to use. Both are fine places to start from. I aim to get the pillars roughly even, because that's when the roof can grow.</p>
+            <p>I want to know which of these pillars is carrying most of the weight. Any of these shapes is a fine place to start. I aim to get the pillars roughly even, because that's when the roof, which is what the organisation gets out of its data, can grow.</p>
             <p class="chapter-links">
               {{ with $talkLeap }}<a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a>{{ end }}
               {{ with $talkRaw }}<a href="{{ .RelPermalink }}">Talk: {{ .Title }}</a>{{ end }}
@@ -113,16 +112,14 @@
             <div class="scene-static">
               <p class="leap-key">Pillars, left to right: people, process, tools. Roof: value. Base: theory. Orange means a thin pillar.</p>
               <div class="leap-grid">
-                {{ $bases := slice "Base: programme theory" "Base: IT and data theory" "Base: theory unclear" "Base: programme and data theory" }}
-                {{ range $i, $n := slice "Mostly people and paper" "Mostly tools" "Run by an outside contractor" "Balanced" }}
+                {{ range $i, $sh := site.Data.home_leap.shapes }}
                 <div>
-                  {{ partial "home/scene-leap.html" (dict "state" $i "live" false "label" $n) }}
-                  <p>{{ $n }}<span>{{ index $bases $i }}</span></p>
+                  {{ partial "home/scene-leap.html" (dict "state" $i "live" false "label" $sh.name) }}
+                  <p>{{ $sh.name }}<span>{{ $sh.problem }}</span></p>
                 </div>
                 {{ end }}
               </div>
             </div>
-            <figcaption class="scene-note">Redrawn from my 2018 talks. The roof is what the organisation gets out of its data.</figcaption>
           </figure>
         </article>
       </div>
@@ -135,16 +132,16 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">3</p>
-            <h2 id="ch3">A failed plan is useful if you kept the raw data</h2>
+            <h2 id="ch3">A failed agreement is useful if you kept the raw data</h2>
             <p class="chapter-value"><b>Fail fast.</b> Getting accurate user requirements is much trickier than people think. Quick iteration helps debug that.</p>
-            <p>A plan usually tests one idea, and if the idea fails the plan stops there. When the raw data is kept somewhere you can get back to, a fail turns into a question and you can go and look. In the example here, people who came three or more times did much better than the average.</p>
+            <p>An agreement with a funder usually tests one idea, and if the idea fails the agreement stops there. When the raw data is kept somewhere you can get back to, you can go and look at who it did work for. In the example here, the programme didn't work overall, but it worked well for women over 40.</p>
             <p class="chapter-links">
               {{ with $ep13 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
             </p>
           </div>
           <figure class="scene">
-            {{ partial "home/scene-loop.html" (dict "label" "The same plan and the same fail, followed two ways. Without a data system the story ends with a request for another try being declined. With one, the fail leads to the actual data and some analysis, where the people who came three or more times turn out to be above target, and round again to wins and learning.") }}
-            <figcaption class="scene-note">The plan and the fail are the same in both rows. With the raw data kept, colouring the people who came three or more times shows where the programme did work.</figcaption>
+            {{ partial "home/scene-loop.html" (dict "label" "The same agreement and the same fail, followed two ways. Without a data system the story ends with a request for another try being declined. With one, the fail leads to the actual data and some analysis, where women over 40 turn out to have done much better than everyone else, and round again to wins and learning.") }}
+            <figcaption class="scene-note">The agreement and the fail are the same in both rows. With the raw data kept, colouring in women over 40 shows where the programme did work.</figcaption>
           </figure>
         </article>
       </div>
@@ -183,9 +180,9 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">5</p>
-            <h2 id="ch5">Joining finance and monitoring data shows who's on track</h2>
+            <h2 id="ch5">De-siloing data creates powerful insight</h2>
             <p class="chapter-value"><b>Pit of success.</b> We're trying to make success the only possible outcome.</p>
-            <p>The other side is where the value is, and it's my favourite bit. Finance knows what's been spent and the monitoring team knows what's been achieved, and once you join them on project and date you can see who's on track for the year. After that I like to lay the same table out so each person can find their own bit of it, whether that's one project or the whole lot.</p>
+            <p>The other side is where the value is, and it's my favourite bit. Finance data and programme data usually sit in different places, looked after by different teams. Each one is useful alone, but join them on project and date and you can see something neither team could see before, like which projects are spending well and delivering, and which ones aren't. Then I lay the joined table out so each person can find their own bit of it, whether that's one project, one topic or the whole lot.</p>
             <p class="chapter-links">
               {{ with $ep03 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
             </p>
@@ -205,8 +202,10 @@
       <div class="chapter-steps" aria-hidden="true">{{ range seq 0 5 }}<div data-k="{{ . }}"></div>{{ end }}</div>
     </section>
     <aside class="chapter-extras extras-value" aria-label="Examples of putting data together">
-      <p class="extras-head">Some of the fun ones</p>
+      <p class="extras-head">Some of my favourite projects</p>
       {{ partial "home/side-list.html" $valueCards }}
+      <p class="extras-head extras-head-next">And some I did just for fun</p>
+      {{ partial "home/side-list.html" $sides.fun }}
     </aside>
 
     {{/* 6 */}}
@@ -238,17 +237,17 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">7</p>
-            <h2 id="ch7">My job is done when the team runs it without me</h2>
+            <h2 id="ch7">The team ends up running it, and I stay involved</h2>
             <p class="chapter-value"><b>Diversity.</b> I strongly believe in the value of diverse teams, and in treating people equally.</p>
-            <p>The last part of the job is handing it over properly. Everything gets written down and handed to the people who'll run it, and I'm glad when they change it after I've gone. A team where people see things differently will spot problems I'd have walked straight past.</p>
+            <p>At the start I lead and the team learns alongside me. Over time we swap places. Once everything's written down the team takes the lead, and I'm still around for the hard questions. I'm glad when they change things I built. A team where people see things differently will spot problems I'd have walked straight past.</p>
             <p class="chapter-links">
               {{ with $ep15 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
               {{ with $ep08 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
             </p>
           </div>
           <figure class="scene">
-            {{ partial "home/scene-stack.html" (dict "mode" "team" "label" "The finished stack with the team working on it. My figure steps out to the side, the pipelines keep running, and a new chart appears that the team added.") }}
-            <figcaption class="scene-note">Once I've stepped out the pipelines still run, and the team has added a chart of its own.</figcaption>
+            {{ partial "home/scene-stack.html" (dict "mode" "team" "label" "The finished stack with the team working on it. At first I stand at the front and the team stands beside me. Then we swap places, so the team leads and I stay close by, the pipelines keep running, and a new chart appears that the team added.") }}
+            <figcaption class="scene-note">The pipelines keep running, and the team adds a chart of its own.</figcaption>
           </figure>
         </article>
       </div>
@@ -264,12 +263,6 @@
     </div>
     <div id="ontology-network" data-src="{{ "data/ontology.json" | relURL }}" data-lib="{{ "js/vis-network.min.js" | relURL }}"></div>
     {{ with $ep05 }}<p class="home-network-note">I also mapped the concepts behind my video series the same way: <a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">{{ .Title }}</a>.</p>{{ end }}
-    <div class="home-range">
-      <figure>
-        <img src="{{ "img/new/movieSentiments.jpg" | relURL }}" alt="Hand-drawn chart on graph paper tracking the emotions of Shrek, Fiona, Donkey and Farquaad through the film" width="501" height="501" loading="lazy">
-      </figure>
-      <p>Some of it I do just for fun. I once plotted how Shrek, Fiona, Donkey and Lord Farquaad feel through the whole film by hand on graph paper{{ with $flicks }}, and wrote about <a href="{{ .RelPermalink }}">chick flicks vs action movies</a>{{ end }}. I also counted {{ with $chords }}<a href="{{ .RelPermalink }}">which chords follow which in 5,000 songs</a>{{ end }}, and 4-1-5-6 is in 327 of them!</p>
-    </div>
   </section>
 
   <section class="value-cards">

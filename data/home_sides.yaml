@@ -83,3 +83,26 @@ value:
     body: "A talk about using R for data quality, automation and monitoring tools on reconciliation work in post-conflict Colombia."
     page: /talks/r-is-for-reconciliation
     source: Talk
+fun:
+  - img: img/new/movieSentiments.jpg
+    alt: "Hand-drawn chart on graph paper tracking the emotions of Shrek, Fiona, Donkey and Farquaad through the film"
+    title: "How Shrek feels, drawn by hand"
+    body: "I plotted how Shrek, Fiona, Donkey and Lord Farquaad feel through the whole film on graph paper, and later compared the scripts of chick flicks and action movies."
+    page: /blog/2015-10-13-chick-flicks-vs-action-movies
+    source: Blog
+  - img: img/new/senAn_.jpg
+    alt: "Line chart of daily sentiment in two people's text messages over a year"
+    title: "Sentiment analysis on my girlfriend's texts"
+    body: "For our first anniversary I scored a year of our messages for sentiment and made it into an infographic. My friends said it was a terrible idea. She didn't break up with me."
+    page: /blog/2015-09-11-sentiment-analysis-on-my-girlfriends-text-messages
+    source: Blog
+  - chip: "4-1-5-6"
+    title: "Which chords follow which in 5,000 songs"
+    body: "I counted the chord progressions in 5,000 songs analysed on Hooktheory, and 4-1-5-6 turns up in 327 of them."
+    page: /blog/2015-03-01-chord-progressions-of-5-000-songs
+    source: Blog
+  - chip: "hug of death"
+    title: "What Reddit did to my blog"
+    body: "The chords post went up on Reddit and took my site down, so I parsed the server logs to see where the traffic came from and how quickly it left."
+    page: /blog/2015-05-01-the-reddit-effect
+    source: Blog

@@ -189,6 +189,7 @@
     });
 
     const body = section.querySelector('.map-table tbody');
+    if (!body) return;
     Object.values(places)
       .sort((a, b) => a.name.localeCompare(b.name))
       .forEach((place) => {

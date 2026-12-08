@@ -1,10 +1,11 @@
 {{/* Sections 6 and 7: pipelines at the bottom, analysis above, AI on top behind a door.
      mode "ai": k0 door shut and log empty, k1 a month of log and the door opens to read,
                 k2 six months and it opens to read and draft. Send stays shut.
-     mode "team": the door as it ends in "ai". k0 me with the team, k1 I step out,
+     mode "team": the door as it ends in "ai". k0 I lead with the team beside me, k1 we swap places
+                and I stay on hand,
                 k2 the team has added something of its own. */}}
 {{- $team := eq .mode "team" -}}
-<svg class="sv stack {{ if $team }}stack-team{{ else }}stack-ai{{ end }} k0 k1 k2" data-base="sv stack {{ if $team }}stack-team{{ else }}stack-ai{{ end }}" data-k viewBox="0 0 520 450" role="img" aria-label="{{ .label }}">
+<svg class="sv stack {{ if $team }}stack-team{{ else }}stack-ai{{ end }} k0 k1 k2" data-base="sv stack {{ if $team }}stack-team{{ else }}stack-ai{{ end }}" data-k viewBox="0 0 520 462" role="img" aria-label="{{ .label }}">
   <line class="ground" x1="0" y1="432" x2="520" y2="432"/>
 
   {{/* Pipelines */}}
@@ -82,11 +83,13 @@
 
   {{- if $team }}
   {{ partial "home/person.html" (dict "x" 360 "floor" 206 "h" 52 "cls" "team") }}
-  {{ partial "home/person.html" (dict "x" 412 "floor" 432 "h" 50 "cls" "team") }}
-  {{ partial "home/person.html" (dict "x" 446 "floor" 432 "h" 58 "cls" "team" "hair" true) }}
+  <g class="mate mate-a">{{ partial "home/person.html" (dict "x" 446 "floor" 432 "h" 50 "cls" "team") }}</g>
+  <g class="mate mate-b">{{ partial "home/person.html" (dict "x" 480 "floor" 432 "h" 58 "cls" "team" "hair" true) }}</g>
   <g class="me">
-    {{ partial "home/person.html" (dict "x" 488 "floor" 432 "h" 56 "cls" "me-fig") }}
-    <text class="t t-xs t-blue t-b" x="488" y="364" text-anchor="middle">me</text>
+    {{ partial "home/person.html" (dict "x" 412 "floor" 432 "h" 56 "cls" "me-fig") }}
+    <text class="t t-xs t-blue t-b" x="412" y="364" text-anchor="middle">me</text>
   </g>
+  <text class="t t-xxs t-m spot spot0" x="440" y="452" text-anchor="middle">I lead, the team learns</text>
+  <text class="t t-xxs t-m spot spot1" x="440" y="452" text-anchor="middle">The team leads, I'm on hand</text>
   {{- end }}
 </svg>
