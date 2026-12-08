@@ -809,8 +809,8 @@ html:has(.home-story) {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 75vh;
-  padding: 6rem 1.25rem 4rem;
+  min-height: 45vh;
+  padding: 3rem 1.25rem 2rem;
   text-align: center;
 }
 .home-turn p {
@@ -850,7 +850,21 @@ html:has(.home-story) {
   line-height: 1;
   color: var(--story-blue);
 }
+.chapter-num .side-tag {
+  order: 2;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.side-have { color: var(--story-cost); background: var(--story-cost-bg); }
+.side-get { color: var(--story-value); background: var(--story-value-bg); }
 .chapter-num::after {
+  order: 1;
   content: "";
   width: 2.5rem;
   height: 1px;
@@ -954,9 +968,9 @@ html:has(.home-story) {
   margin-top: -100svh;
   pointer-events: none;
 }
-.story-live .chapter-steps > div { height: 55vh; }
-.story-live .chapter-steps > div:first-child { height: 80vh; }
-.story-live .chapter-steps > div:last-child { height: 90vh; }
+.story-live .chapter-steps > div { height: 42vh; }
+.story-live .chapter-steps > div:first-child { height: 55vh; }
+.story-live .chapter-steps > div:last-child { height: 55vh; }
 .story-live .chapter-panel {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -983,10 +997,10 @@ html:has(.home-story) {
   position: absolute;
   inset: 0 0 auto;
 }
-.story-live .quad.k3 {
+.story-live .quad.k5 {
   opacity: 0;
 }
-.story-live .views:not(.k3) {
+.story-live .views:not(.k5) {
   opacity: 0;
 }
 .story-live .quad, .story-live .views {
@@ -1239,17 +1253,26 @@ html:has(.home-story) {
 .quad .plot { fill: var(--fill); stroke: var(--story-rule); }
 .quad .today { stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 5 4; opacity: 0.75; }
 .quad .trace-line { fill: none; stroke: var(--story-blue); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.quad:not(.k2) .trace-line { stroke-dashoffset: 1; }
+.quad:not(.k4) .trace-line { stroke-dashoffset: 1; }
 .quad .trace-dot { fill: var(--story-blue); stroke: var(--fill); stroke-width: 1.5; transition-delay: calc(var(--i) * 0.13s); }
-.quad:not(.k2) .trace-dot { opacity: 0; }
+.quad:not(.k4) .trace-dot { opacity: 0; }
+.quad .other-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s ease; }
+.quad .ebola .other-line { stroke: var(--story-cost); }
+.quad .ebola .other-dot, .quad .ebola .other-label { fill: var(--story-cost); }
+.quad .dq .other-line { stroke: var(--story-muted); }
+.quad .dq .other-dot, .quad .dq .other-label { fill: var(--story-muted); }
+.quad:not(.k2) .ebola .other-line, .quad:not(.k3) .dq .other-line { stroke-dashoffset: 1; }
+.quad .other-dot, .quad .other-label { transition: opacity 0.4s ease 1s; }
+.quad:not(.k2) .ebola .other-dot, .quad:not(.k2) .ebola .other-label,
+.quad:not(.k3) .dq .other-dot, .quad:not(.k3) .dq .other-label { opacity: 0; }
 .views .vn, .views .ov { opacity: 0; }
-.views.k3:not(.k4) .vn3, .views.k4:not(.k5) .vn4, .views.k5 .vn5,
-.views.k3:not(.k4) .ov-rows, .views.k4:not(.k5) .ov-cols, .views.k5 .ov-block { opacity: 1; }
+.views.k5:not(.k6) .vn3, .views.k6:not(.k7) .vn4, .views.k7 .vn5,
+.views.k5:not(.k6) .ov-rows, .views.k6:not(.k7) .ov-cols, .views.k7 .ov-block { opacity: 1; }
 .views .rule, .views-mini .rule { stroke: var(--story-rule); stroke-width: 1; }
 .views .ov-rows rect, .views-mini .mini-row { fill: var(--story-blue-bg); stroke: var(--story-blue); stroke-width: 1.5; }
 .views .ov-cols rect, .views-mini .mini-col { fill: var(--story-value-bg); stroke: var(--story-value); stroke-width: 1.5; }
 .views .ov-block rect, .views-mini .mini-block { fill: var(--story-blue-bg); stroke: var(--story-blue); stroke-width: 2; }
-.views.k5 .row-flag text { fill: var(--story-cost); font-weight: 700; }
+.views.k7 .row-flag text { fill: var(--story-cost); font-weight: 700; }
 
 /* 6 and 7. The stack */
 .stack { overflow: hidden; }

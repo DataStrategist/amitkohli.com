@@ -1,5 +1,5 @@
 {{/* Section 5, second picture: one ten-project table read three ways.
-     live: one table, k3 rows (project view), k4 columns (topic view), k5 one block (executive).
+     live: one table, k5 rows (project view), k6 columns (topic view), k7 one block (executive).
      mini: three small grids side by side, for the stacked version. Illustrative values. */}}
 {{- $rows := slice
   (slice "✓" "✓" "72") (slice "✓" "✓" "65") (slice "✓" "–" "58") (slice "late" "–" "31") (slice "✓" "✓" "80")
@@ -9,7 +9,7 @@
   (slice "Topic view" "Has every project sent its data?")
   (slice "Executive overview" "Which projects need a look?") -}}
 {{- if .live }}
-<svg class="sv views k0 k1 k2 k3 k4 k5" data-base="sv views" data-k viewBox="0 0 520 470" role="img" aria-label="{{ .label }}">
+<svg class="sv views k0 k1 k2 k3 k4 k5 k6 k7" data-base="sv views" data-k viewBox="0 0 520 470" role="img" aria-label="{{ .label }}">
   {{- range $i, $v := $views }}
   <g class="vn vn{{ add $i 3 }}">
     <text class="t t-serif t-title" x="20" y="32">{{ index $v 0 }}</text>

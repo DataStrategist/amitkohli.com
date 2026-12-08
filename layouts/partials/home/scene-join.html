@@ -1,11 +1,16 @@
 {{/* Section 5, first picture: finance and monitoring data, separate, then joined into the
      quadrant chart, then one project traced through the year.
-     Steps k0 to k2 here; k3 to k5 belong to the table that replaces it on the pinned version. */}}
+     k2 a project that never gets going (Ebola), k3 one whose numbers look too good to be true,
+     k4 the blue one that is on track.
+     Steps k0 to k4 here; k5 to k7 belong to the table that replaces it on the pinned version. */}}
 {{- $x0 := 64.0 -}}{{- $xs := 4.4 -}}{{- $y0 := 422.0 -}}{{- $ys := 3.1 -}}
 {{- $path := slice (slice 2 0) (slice 2 13) (slice 2 15) (slice 34 33) (slice 35 50) (slice 38 50) (slice 44 50) (slice 44 70) (slice 44 72) (slice 44 75) -}}
+{{- $others := slice
+  (dict "cls" "ebola a2" "pts" (slice (slice 2 0) (slice 8 2) (slice 14 4) (slice 20 5) (slice 26 7) (slice 30 8)) "label" "Ebola" "dx" 8 "dy" 4)
+  (dict "cls" "dq a3" "pts" (slice (slice 2 0) (slice 6 22) (slice 12 50) (slice 20 70) (slice 26 80)) "label" "data quality issue?" "dx" 8 "dy" 4) -}}
 {{- $d := "" -}}
 {{- range $i, $p := $path }}{{ $d = printf "%s%s%.1f %.1f" $d (cond (eq $i 0) "M" "L") (add $x0 (mul $xs (index $p 0))) (sub $y0 (mul $ys (index $p 1))) }}{{ end -}}
-<svg class="sv quad k0 k1 k2 k3 k4 k5" data-base="sv quad" data-k viewBox="0 0 520 470" role="img" aria-label="{{ .label }}">
+<svg class="sv quad k0 k1 k2 k3 k4 k5 k6 k7" data-base="sv quad" data-k viewBox="0 0 520 470" role="img" aria-label="{{ .label }}">
   <defs>
     <linearGradient id="quad-up" x1="0" y1="1" x2="0" y2="0">
       <stop offset="0" style="stop-color:var(--story-value);stop-opacity:0"/>
@@ -70,12 +75,22 @@
     <text class="t t-xs" x="0" y="0" text-anchor="middle" transform="translate(30 267) rotate(-90)">Indicator achievement (%)</text>
   </g>
 
-  <g class="trace a2">
+  {{- range $others }}
+  {{- $od := "" }}{{ $last := index .pts (sub (len .pts) 1) }}
+  {{- range $i, $p := .pts }}{{ $od = printf "%s%s%.1f %.1f" $od (cond (eq $i 0) "M" "L") (add $x0 (mul $xs (index $p 0))) (sub $y0 (mul $ys (index $p 1))) }}{{ end }}
+  <g class="other {{ .cls }}">
+    <path class="other-line" pathLength="1" d="{{ $od }}"/>
+    <circle class="other-dot" cx="{{ add $x0 (mul $xs (index $last 0)) }}" cy="{{ sub $y0 (mul $ys (index $last 1)) }}" r="4.5"/>
+    <text class="t t-xs t-b other-label" x="{{ add (add $x0 (mul $xs (index $last 0))) .dx }}" y="{{ add (sub $y0 (mul $ys (index $last 1))) .dy }}">{{ .label }}</text>
+  </g>
+  {{- end }}
+
+  <g class="trace a4">
     <path class="trace-line" pathLength="1" d="{{ $d }}"/>
     {{- range $i, $p := $path }}
     <circle class="trace-dot" cx="{{ add $x0 (mul $xs (index $p 0)) }}" cy="{{ sub $y0 (mul $ys (index $p 1)) }}" r="5" style="{{ printf "--i:%d" $i | safeCSS }}"/>
     {{- end }}
-    <text class="t t-xs t-blue t-b" x="246" y="180" text-anchor="end">one project,</text>
-    <text class="t t-xs t-blue t-b" x="246" y="195" text-anchor="end">month by month</text>
+    <text class="t t-xs t-blue t-b" x="268" y="236">one project,</text>
+    <text class="t t-xs t-blue t-b" x="268" y="251">month by month</text>
   </g>
 </svg>

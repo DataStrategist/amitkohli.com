@@ -153,10 +153,10 @@
       <div class="chapter-frame">
         <article class="chapter-panel">
           <div class="chapter-body">
-            <p class="chapter-num">4</p>
-            <h2 id="ch4">The must-do work should run itself, and fail safely</h2>
+            <p class="chapter-num">4<span class="side-tag side-have">The have-to side</span></p>
+            <h2 id="ch4">The have-to work should run itself, and fail safely</h2>
             <p class="chapter-value"><b>Start where you are.</b> Resist the urge to build the perfect system. Build the minimum viable product.</p>
-            <p>Data work has two sides and I move between them all the time. One is the stuff an organisation has to get right, like the statutory returns and the board report, and it's a cost centre in the sense that doing it well mostly means nothing goes wrong. Because the owners agreed their counting rules early on, each check tests a rule somebody actually signed off, and a bad run stops at the valve before it reaches anyone.</p>
+            <p>Data work has two sides, the have-to and the get-to, and I move between them all the time. The have-to side is the stuff an organisation must get right, like the statutory returns and the board report, and it's a cost centre in the sense that doing it well mostly means nothing goes wrong. Because the owners agreed their counting rules early on, each check tests a rule somebody actually signed off, and a bad run stops at the valve before it reaches anyone.</p>
             <p class="chapter-links">
               {{ with $ep02 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
             </p>
@@ -170,39 +170,39 @@
       <div class="chapter-steps" aria-hidden="true">{{ range seq 0 2 }}<div data-k="{{ . }}"></div>{{ end }}</div>
     </section>
     <aside class="chapter-extras extras-cost" aria-label="Examples of the things an organisation has to do">
-      <p class="extras-head">A few of the must-do problems I've made videos and talks about</p>
+      <p class="extras-head">Have-to problems I've made videos and talks about</p>
       {{ partial "home/side-list.html" $costCards }}
     </aside>
 
     {{/* 5 */}}
-    <section class="chapter" data-steps="6" aria-labelledby="ch5">
+    <section class="chapter" data-steps="8" aria-labelledby="ch5">
       <div class="chapter-frame">
         <article class="chapter-panel">
           <div class="chapter-body">
-            <p class="chapter-num">5</p>
+            <p class="chapter-num">5<span class="side-tag side-get">The get-to side</span></p>
             <h2 id="ch5">De-siloing data creates powerful insight</h2>
             <p class="chapter-value"><b>Pit of success.</b> We're trying to make success the only possible outcome.</p>
-            <p>The other side is where the value is, and it's my favourite bit. Finance data and programme data usually sit in different places, looked after by different teams. Each one is useful alone, but join them on project and date and you can see something neither team could see before, like which projects are spending well and delivering, and which ones aren't. Then I lay the joined table out so each person can find their own bit of it, whether that's one project, one topic or the whole lot.</p>
+            <p>The get-to side is where the value is, and it's my favourite bit. Finance data and programme data usually sit in different places, looked after by different teams. Each one is useful alone, but join them on project and date and you can see something neither team could see before, like which projects are spending well and delivering, and which ones aren't. Then I lay the joined table out so each person can find their own bit of it, whether that's one project, one topic or the whole lot.</p>
             <p class="chapter-links">
               {{ with $ep03 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
             </p>
           </div>
           <figure class="scene scene-two">
-            {{ partial "home/scene-join.html" (dict "label" "Finance data and monitoring data, joined on project and date, make a chart of indicator achievement against budget spent. Dashed lines at 70 percent split it into four quadrants: underspent and underperforming, underspent and overperforming, overspent and overperforming, overspent and underperforming. One project's path climbs into underspent and overperforming.") }}
+            {{ partial "home/scene-join.html" (dict "label" "Finance data and monitoring data, joined on project and date, make a chart of indicator achievement against budget spent. Dashed lines at 70 percent split it into four quadrants: underspent and underperforming, underspent and overperforming, overspent and overperforming, overspent and underperforming. One project, hit by Ebola, stays stuck at the bottom left. Another shoots up to overperforming while barely spending, which looks like a data quality issue. A third climbs steadily into underspent and overperforming.") }}
             <div class="scene-live">
               {{ partial "home/scene-views.html" (dict "live" true "label" "A table of ten projects by data upload, indicators current and percent of target reached, highlighted by row for project managers, by column for topic leads, then as one block for an executive, where the two projects with late uploads are also the furthest behind.") }}
             </div>
             <div class="scene-static">
               {{ partial "home/scene-views.html" (dict "live" false "label" "The same ten-project table three ways: by row for each project, by column for each topic, and as one block for an executive overview.") }}
             </div>
-            <figcaption class="scene-note">One project traced through the year, then the same ten-project table read by row, by column and as a whole.</figcaption>
+            <figcaption class="scene-note">Three projects traced through the year, then the same ten-project table read by row, by column and as a whole.</figcaption>
           </figure>
         </article>
       </div>
-      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 5 }}<div data-k="{{ . }}"></div>{{ end }}</div>
+      <div class="chapter-steps" aria-hidden="true">{{ range seq 0 7 }}<div data-k="{{ . }}"></div>{{ end }}</div>
     </section>
     <aside class="chapter-extras extras-value" aria-label="Examples of putting data together">
-      <p class="extras-head">Some of my favourite projects</p>
+      <p class="extras-head">Get-to projects I've enjoyed most</p>
       {{ partial "home/side-list.html" $valueCards }}
       <p class="extras-head extras-head-next">And some I did just for fun</p>
       {{ partial "home/side-list.html" $sides.fun }}
@@ -214,9 +214,9 @@
         <article class="chapter-panel">
           <div class="chapter-body">
             <p class="chapter-num">6</p>
-            <h2 id="ch6">AI gets more access only as its record builds up</h2>
+            <h2 id="ch6">I treat AI like a new starter on probation</h2>
             <p class="chapter-value">I believe in AI, but I believe in controlling it.</p>
-            <p>I use AI every day and it's brilliant at a lot of things. I set it up the way you'd start a new employee, with access to very little and a written record of what it actually did. The door opens a bit further each time that record shows it can be trusted, and it takes longer than people would like!</p>
+            <p>I use AI every day and it's brilliant at a lot of things. It starts with access to very little, and everything it does gets written down. Each time that record shows it did the job properly, I open the door a bit further, and it takes longer than people would like!</p>
             <p class="chapter-links">
               {{ with $ep27 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
               {{ with $ep18 }}<a href="{{ partial "home/video-url.html" . }}" target="_blank" rel="noopener">Watch: {{ .Title }}</a>{{ end }}
